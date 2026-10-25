@@ -34,9 +34,11 @@ recolour their materials and environment to match.
 
 ## 3D
 
-- `components/three/GpuScene.tsx` — the centrepiece: a procedurally built GPU board (PCB,
-  heatsink and heat pipes, VRAM packages, capacitors, gold PCIe fingers) with a compute die of
-  14x14 instanced cores. Each service owns a vertical band of the die; the active band runs a
+- `components/three/GpuScene.tsx` — the centrepiece: a layered chip package seen from a steep
+  isometric angle, built procedurally — a field of silicon packages running past the frame, a
+  stepped package base and platform, a glowing retaining wall, a green interposer with lit
+  traces, and a stacked die carrying 14x14 instanced compute cores. Scene fog fades the field
+  into the page for depth. Each service owns a vertical band of the die; the active band runs a
   travelling wave while the rest of the die blinks over, a radial sprite spills heat onto the
   board, and the matching signal trace lights up and carries a packet into the die. The board
   turns with scroll progress and leans toward the live side. Driven by `components/sections/
