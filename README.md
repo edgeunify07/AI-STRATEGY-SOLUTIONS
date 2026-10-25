@@ -1,30 +1,51 @@
-# AI Strategy Solutions — Next.js redesign
+# AI Strategy Solutions — website
 
-A redesign of aistrategysolution.com built with Next.js 15 (App Router), React 19,
-Tailwind CSS v4, react-three-fiber / drei for the 3D scenes, and Framer Motion.
+Next.js 15 (App Router) · React 19 · Tailwind CSS v4 · shadcn-style UI · three.js /
+react-three-fiber · GSAP · next-themes.
 
 ## Run
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
+npm run dev            # http://localhost:3000
 npm run build && npm start
 ```
 
-## Structure
+## Pages
 
-- `app/page.tsx` — single-page composition
-- `components/NeuralScene.tsx` — hero 3D scene (glass core, orbital rings, neural node graph, particles)
-- `components/ShapesScene.tsx` — 3D backdrop for the About section
-- `components/WorkflowDiagram.tsx` — animated AI agent pipeline (SVG, flowing data packets)
-- `components/{Nav,Hero,Services,WorkflowSection,About,Work,Contact,Footer}.tsx`
+| Route | Notes |
+| --- | --- |
+| `/` | Hero (3D glass lens), services grid, 3D agent pipeline, principles, CTA |
+| `/services` | All six services |
+| `/services/[slug]` | One page per service: own 3D workflow object, capabilities, FAQ, next-service link |
+| `/work` | Case studies |
+| `/about` | Mission, approach, expertise |
+| `/contact` | Working form → `POST /api/contact` |
+| `/privacy`, `/terms` | Legal templates |
+| 404 | Custom not-found page |
 
-Both 3D scenes are client-only (`next/dynamic`, `ssr: false`) and all motion respects
-`prefers-reduced-motion`.
+## Theming
 
-## Placeholder content to replace
+Light and dark are driven by CSS custom properties in `app/globals.css` and switched by
+`next-themes` (class strategy). `components/theme-toggle.tsx` adds a temporary
+`.theme-transition` class to `<html>` so colours crossfade over 420 ms instead of snapping;
+`prefers-reduced-motion` disables it. The 3D scenes receive the resolved theme as a prop and
+recolour their materials and environment to match.
 
-Stats in the hero, the three case studies and the logo marquee in `components/Work.tsx`
-are illustrative placeholders — swap in real numbers and clients before going live.
-The contact form currently only shows a local confirmation; wire it to your form
-endpoint or CRM in `components/Contact.tsx`.
+## 3D
+
+- `components/three/HeroLens.tsx` — refractive glass lens (`MeshTransmissionMaterial`) over an
+  animated instanced field, with pointer-follow motion.
+- `components/three/WorkflowScene.tsx` — reusable workflow object: nodes, tube connectors and
+  travelling pulses, orbit-draggable. Three layouts (`shape` 0/1/2) so each service page has a
+  distinct object; steps come from `lib/services.ts`.
+
+Both are loaded with `next/dynamic` (`ssr: false`) and mount only after the theme resolves.
+
+## Before launch
+
+- `lib/services.ts`, `app/work/page.tsx` — case studies, client logos and metrics are
+  illustrative placeholders. Replace with real, approved figures.
+- `app/api/contact/route.ts` — validates and logs submissions; connect Resend/Postmark/your CRM
+  at the marked TODO.
+- `app/privacy/page.tsx`, `app/terms/page.tsx` — template wording, needs legal review.

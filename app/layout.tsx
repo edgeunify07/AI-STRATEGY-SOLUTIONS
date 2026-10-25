@@ -1,22 +1,44 @@
 import type { Metadata } from "next";
+import { Inter, Instrument_Serif } from "next/font/google";
+import { ThemeProvider } from "@/components/theme-provider";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "AI Strategy Solutions — AI agents, automation & voice that ship",
+  metadataBase: new URL("https://aistrategysolution.com"),
+  title: {
+    default: "AI Strategy Solutions — AI agents, automation and voice",
+    template: "%s · AI Strategy Solutions",
+  },
   description:
-    "We design and build intelligent chatbots, voice agents and process automation that move real business metrics. Strategy, engineering and support, end to end.",
+    "We design, build and run intelligent chatbots, voice agents and process automation — wired into real systems and measured against real numbers.",
   openGraph: {
     title: "AI Strategy Solutions",
     description:
-      "AI agents, automation and voice systems that actually work — designed, built and supported end to end.",
+      "Agents, automation and voice systems — designed, built and supported end to end.",
     type: "website",
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="antialiased">{children}</body>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${serif.variable}`}>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+          <SiteHeader />
+          <main className="pt-16">{children}</main>
+          <SiteFooter />
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

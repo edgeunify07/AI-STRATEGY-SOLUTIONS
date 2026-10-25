@@ -1,0 +1,91 @@
+import Link from "next/link";
+import { SERVICES } from "@/lib/services";
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-border">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="grid h-7 w-7 place-items-center rounded-md bg-primary">
+                <span className="h-2 w-2 rounded-[2px] bg-primary-foreground" />
+              </span>
+              <span className="text-sm font-semibold">AI Strategy Solutions</span>
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+              Agents, automation and voice systems — designed, built and supported end to end.
+            </p>
+          </div>
+
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              Services
+            </p>
+            <ul className="mt-4 space-y-2.5">
+              {SERVICES.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              Company
+            </p>
+            <ul className="mt-4 space-y-2.5">
+              {[
+                { href: "/about", label: "About" },
+                { href: "/work", label: "Work" },
+                { href: "/contact", label: "Contact" },
+                { href: "/privacy", label: "Privacy" },
+                { href: "/terms", label: "Terms" },
+              ].map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              Get in touch
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+              <li>
+                <a href="mailto:hello@aistrategysolutions.com" className="hover:text-foreground">
+                  hello@aistrategysolutions.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+15551234567" className="hover:text-foreground">
+                  +1 (555) 123-4567
+                </a>
+              </li>
+              <li>San Francisco, CA</li>
+              <li>Mon–Fri, 9am–6pm PST</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} AI Strategy Solutions. All rights reserved.</p>
+          <p>Built in San Francisco.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

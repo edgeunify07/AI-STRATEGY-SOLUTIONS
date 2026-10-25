@@ -1,0 +1,38 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export function CTA({
+  title = "Tell us the process that hurts.",
+  body = "Send over the workflow you'd most like to hand off. We'll come back with an honest read on whether AI is the right tool for it.",
+}: {
+  title?: string;
+  body?: string;
+}) {
+  return (
+    <section className="border-t border-border">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-card px-6 py-14 text-center sm:px-12">
+          <div
+            className="pointer-events-none absolute left-1/2 top-0 h-64 w-[640px] -translate-x-1/2 blur-[110px]"
+            style={{ background: "var(--glow)" }}
+          />
+          <div className="relative">
+            <h2 className="display mx-auto max-w-xl text-4xl sm:text-5xl">{title}</h2>
+            <p className="mx-auto mt-5 max-w-lg text-muted-foreground">{body}</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button asChild size="lg">
+                <Link href="/contact">
+                  Book a free consultation <ArrowRight />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link href="/work">See our work</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
