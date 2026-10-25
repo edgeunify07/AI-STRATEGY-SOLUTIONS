@@ -19,6 +19,17 @@ const GpuScene = dynamic(() => import("@/components/three/GpuScene"), { ssr: fal
 
 /** intro panel + one panel per service */
 const SEGMENTS = SERVICES.length + 1;
+/** viewport fractions: how long the intro holds, and each service after it */
+const INTRO_VH = 0.6;
+const STEP_VH = 0.55;
+
+/** scrolled pixels -> which panel is showing */
+function segmentAt(scrolled: number, viewport: number) {
+  const introPx = viewport * INTRO_VH;
+  if (scrolled < introPx) return 0;
+  const stepPx = viewport * STEP_VH;
+  return Math.min(SEGMENTS - 1, 1 + Math.floor((scrolled - introPx) / stepPx));
+}
 
 export function GpuStage() {
   const { dark, mounted } = useIsDark();
@@ -37,7 +48,8 @@ export function GpuStage() {
       end: "bottom bottom",
       onUpdate: (self) => {
         state.current.progress = self.progress;
-        const next = Math.min(SEGMENTS - 1, Math.floor(self.progress * SEGMENTS));
+        const travel = el.offsetHeight - window.innerHeight;
+        const next = segmentAt(self.progress * travel, window.innerHeight);
         state.current.active = Math.max(0, next - 1);
         setSegment((current) => (current === next ? current : next));
       },
@@ -49,8 +61,10 @@ export function GpuStage() {
   const goToSegment = useCallback((index: number) => {
     const el = wrapper.current;
     if (!el) return;
-    const travel = el.offsetHeight - window.innerHeight;
-    const target = el.offsetTop + ((index + 0.5) / SEGMENTS) * travel;
+    const viewport = window.innerHeight;
+    const offsetInStage =
+      index === 0 ? 0 : viewport * INTRO_VH + viewport * STEP_VH * (index - 0.5);
+    const target = el.offsetTop + offsetInStage;
     const lenis = window.__lenis;
     if (lenis) lenis.scrollTo(target, { duration: 1.1 });
     else window.scrollTo({ top: target, behavior: "smooth" });
@@ -59,7 +73,11 @@ export function GpuStage() {
   const activeService = segment > 0 ? SERVICES[segment - 1] : null;
 
   return (
-    <section ref={wrapper} style={{ height: `${SEGMENTS * 100}vh` }} className="relative">
+    <section
+      ref={wrapper}
+      style={{ height: `${100 + INTRO_VH * 100 + SERVICES.length * STEP_VH * 100}vh` }}
+      className="relative"
+    >
       <div className="sticky top-0 h-screen overflow-hidden">
         <div className="rule-grid pointer-events-none absolute inset-0" />
         <div
