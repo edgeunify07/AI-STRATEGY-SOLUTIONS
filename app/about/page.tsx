@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CTA } from "@/components/cta";
-import { Reveal } from "@/components/reveal";
+import { Reveal, RevealHeading } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
@@ -28,9 +28,9 @@ export default function AboutPage() {
         <div className="rule-grid pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
           <Badge variant="accent">About us</Badge>
-          <h1 className="display mt-5 max-w-3xl text-5xl sm:text-6xl">
+          <RevealHeading as="h1" className="display mt-5 max-w-3xl text-5xl sm:text-6xl">
             Bridging complex AI and practical business.
-          </h1>
+          </RevealHeading>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             We&apos;re a forward-thinking AI agency built around intelligent automation. Our mission
             is to make AI accessible to businesses of every size — not just the ones with a research
@@ -58,7 +58,7 @@ export default function AboutPage() {
               {EXPERTISE.map((e) => (
                 <span
                   key={e}
-                  className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground"
+                  className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-[color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:text-foreground"
                 >
                   {e}
                 </span>
@@ -68,7 +68,7 @@ export default function AboutPage() {
 
           <Reveal stagger={0.08} className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
             {PILLARS.map((p) => (
-              <div key={p.t} className="bg-card p-7">
+              <div key={p.t} className="bg-card p-7 transition-colors duration-300 hover:bg-muted">
                 <h3 className="text-base font-semibold">{p.t}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.d}</p>
               </div>

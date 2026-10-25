@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Magnetic } from "@/components/magnetic";
 import { SERVICES } from "@/lib/services";
 import { cn } from "@/lib/utils";
 
@@ -53,22 +54,32 @@ export function SiteHeader() {
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-full px-3.5 py-2 text-sm transition-colors",
+                "group relative rounded-full px-3.5 py-2 text-sm transition-colors duration-300",
                 pathname === item.href || pathname.startsWith(item.href + "/")
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
               {item.label}
+              <span
+                className={cn(
+                  "absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-primary transition-transform duration-300 ease-out",
+                  pathname === item.href || pathname.startsWith(item.href + "/")
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100",
+                )}
+              />
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href="/contact">Book a call</Link>
-          </Button>
+          <Magnetic className="hidden sm:inline-block" strength={0.25}>
+            <Button asChild size="sm">
+              <Link href="/contact">Book a call</Link>
+            </Button>
+          </Magnetic>
           <Button
             variant="ghost"
             size="icon"
@@ -89,7 +100,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="block border-b border-border py-3 text-sm"
+                className="block border-b border-border py-3 text-sm transition-colors hover:text-primary"
               >
                 {item.label}
               </Link>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CTA } from "@/components/cta";
-import { Reveal } from "@/components/reveal";
+import { Reveal, RevealHeading } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
@@ -49,7 +49,7 @@ export default function WorkPage() {
         <div className="rule-grid pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
           <Badge variant="accent">Work</Badge>
-          <h1 className="display mt-5 max-w-2xl text-5xl sm:text-6xl">Systems in production.</h1>
+          <RevealHeading as="h1" className="display mt-5 max-w-2xl text-5xl sm:text-6xl">Systems in production.</RevealHeading>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">
             A sample of what we&apos;ve shipped and what it changed. Figures below are illustrative
             placeholders pending client sign-off.
@@ -61,11 +61,11 @@ export default function WorkPage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal stagger={0.08} className="grid gap-5 sm:grid-cols-2">
             {CASES.map((c) => (
-              <Card key={c.title} className="flex h-full flex-col p-7">
+              <Card key={c.title} className="group flex h-full flex-col p-7 transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-[0_24px_60px_-40px_var(--primary)]">
                 <Badge variant="outline">{c.tag}</Badge>
                 <h2 className="mt-5 text-xl font-semibold tracking-tight">{c.title}</h2>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{c.body}</p>
-                <p className="mt-6 text-2xl font-semibold text-primary">{c.result}</p>
+                <p className="mt-6 text-2xl font-semibold text-primary transition-transform duration-500 group-hover:-translate-y-0.5">{c.result}</p>
                 <Link
                   href={`/services/${c.service}`}
                   className="group mt-5 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"

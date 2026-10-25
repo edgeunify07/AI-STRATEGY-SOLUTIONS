@@ -34,13 +34,33 @@ recolour their materials and environment to match.
 
 ## 3D
 
-- `components/three/HeroLens.tsx` — refractive glass lens (`MeshTransmissionMaterial`) over an
-  animated instanced field, with pointer-follow motion.
-- `components/three/WorkflowScene.tsx` — reusable workflow object: nodes, tube connectors and
-  travelling pulses, orbit-draggable. Three layouts (`shape` 0/1/2) so each service page has a
-  distinct object; steps come from `lib/services.ts`.
+- `components/three/HeroScene.tsx` — machined metal core with an emissive equator, wire shell,
+  three orbits of travelling motes and floating blocks. Studio lighting via `Environment` +
+  `Lightformer`, grounded with `ContactShadows`; the camera eases toward the pointer.
+- `components/three/WorkflowScene.tsx` — the workflow object. Cards are connected by tube
+  connectors with packets that run the chain segment by segment; the card the packet reaches
+  lights up. Hover lifts and brightens a card, clicking it eases the camera in (click the
+  background to pull back), and dragging orbits the model. Three layouts (`shape` 0/1/2) give
+  each service page a distinct object; steps come from `lib/services.ts`. Camera distance and
+  model scale adapt to canvas width so nothing crops on phones.
 
-Both are loaded with `next/dynamic` (`ssr: false`) and mount only after the theme resolves.
+Labels are a DOM layer projected from world space each frame (not `drei/Html`, which dropped
+the first label on mount), so they stay crisp and themeable.
+
+Both scenes are loaded with `next/dynamic` (`ssr: false`) and mount only after the theme resolves.
+
+## Motion
+
+- `components/smooth-scroll.tsx` — Lenis inertial scrolling driven by GSAP's ticker, with
+  `ScrollTrigger.update` wired in and a refresh on route change.
+- `components/reveal.tsx` — `Reveal` (fade/blur up, optional stagger and scrub parallax) and
+  `RevealHeading` (word-by-word rise).
+- `components/magnetic.tsx` — buttons ease toward the cursor; `components/tilt.tsx` — cards tip
+  with a cursor-tracking glare.
+- `components/scroll-progress.tsx` — progress bar; `app/template.tsx` — route transition.
+- Buttons carry a hover sheen, lift and press-scale; nav links a sweeping underline.
+
+Every effect checks `prefers-reduced-motion` and `hover: hover` before running.
 
 ## Before launch
 

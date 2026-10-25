@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { Badge } from "@/components/ui/badge";
-import { Reveal } from "@/components/reveal";
+import { Reveal, RevealHeading } from "@/components/reveal";
 import { useIsDark } from "@/components/use-is-dark";
 import type { WorkflowStep } from "@/components/three/WorkflowScene";
 
@@ -30,17 +30,18 @@ export function Workflow3D({
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="max-w-xl">
           <Badge variant="accent">{eyebrow}</Badge>
-          <h2 className="display mt-5 text-4xl sm:text-5xl">{title}</h2>
+          <RevealHeading className="display mt-5 text-4xl sm:text-5xl">{title}</RevealHeading>
           <p className="mt-4 text-muted-foreground">{description}</p>
         </Reveal>
 
         <Reveal
-          delay={0.1}
-          className="mt-10 h-[360px] rounded-2xl border border-border bg-card sm:h-[440px]"
+          delay={0.05}
+          y={40}
+          className="mt-10 h-[360px] overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-500 hover:border-primary/30 sm:h-[440px]"
         >
           {mounted && <WorkflowScene steps={steps} dark={dark} shape={shape} />}
         </Reveal>
-        <p className="mt-3 text-center text-xs text-muted-foreground">Drag to rotate</p>
+        <p className="mt-3 text-center text-xs text-muted-foreground">Drag to rotate · click a card to focus it</p>
       </div>
     </section>
   );

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Magnetic } from "@/components/magnetic";
+import { Reveal } from "@/components/reveal";
 
 export function CTA({
   title = "Tell us the process that hurts.",
@@ -17,20 +19,24 @@ export function CTA({
             className="pointer-events-none absolute left-1/2 top-0 h-64 w-[640px] -translate-x-1/2 blur-[110px]"
             style={{ background: "var(--glow)" }}
           />
-          <div className="relative">
+          <Reveal className="relative">
             <h2 className="display mx-auto max-w-xl text-4xl sm:text-5xl">{title}</h2>
             <p className="mx-auto mt-5 max-w-lg text-muted-foreground">{body}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Button asChild size="lg">
-                <Link href="/contact">
-                  Book a free consultation <ArrowRight />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/work">See our work</Link>
-              </Button>
+              <Magnetic>
+                <Button asChild size="lg">
+                  <Link href="/contact">
+                    Book a free consultation <ArrowRight />
+                  </Link>
+                </Button>
+              </Magnetic>
+              <Magnetic strength={0.22}>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/work">See our work</Link>
+                </Button>
+              </Magnetic>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

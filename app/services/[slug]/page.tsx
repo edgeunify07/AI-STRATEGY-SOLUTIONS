@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { Workflow3D } from "@/components/sections/workflow";
 import { ServiceIcon } from "@/components/service-icon";
 import { CTA } from "@/components/cta";
-import { Reveal } from "@/components/reveal";
+import { Reveal, RevealHeading } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -62,7 +62,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <Badge variant="outline">Service {String(index + 1).padStart(2, "0")}</Badge>
           </div>
 
-          <h1 className="display mt-6 max-w-2xl text-5xl sm:text-6xl">{service.name}</h1>
+          <RevealHeading as="h1" className="display mt-6 max-w-2xl text-5xl sm:text-6xl">{service.name}</RevealHeading>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             {service.summary}
           </p>
@@ -80,8 +80,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
           <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
             {service.outcomes.map((o) => (
-              <div key={o.label} className="bg-card px-6 py-6">
-                <dt className="text-2xl font-semibold tracking-tight text-primary">{o.metric}</dt>
+              <div
+                key={o.label}
+                className="group bg-card px-6 py-6 transition-colors duration-300 hover:bg-muted"
+              >
+                <dt className="text-2xl font-semibold tracking-tight text-primary transition-transform duration-300 group-hover:-translate-y-0.5">
+                  {o.metric}
+                </dt>
                 <dd className="mt-1 text-sm text-muted-foreground">{o.label}</dd>
               </div>
             ))}
@@ -91,7 +96,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <Workflow3D
         eyebrow="The process"
-        title={`Inside the ${service.name.toLowerCase()} process`}
+        title={`Inside the ${service.name} process`}
         description="Every stage below is something you can see and sign off on. Drag the model to look around it."
         steps={service.workflow}
         shape={service.shape}
@@ -105,8 +110,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2 className="display mt-5 text-4xl">Capabilities</h2>
             <ul className="mt-8 space-y-3">
               {service.capabilities.map((c) => (
-                <li key={c} className="flex items-start gap-3 text-sm">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                <li
+                  key={c}
+                  className="group flex items-start gap-3 text-sm transition-transform duration-300 hover:translate-x-1"
+                >
+                  <Check className="mt-0.5 size-4 shrink-0 text-primary transition-transform duration-300 group-hover:scale-110" />
                   <span>{c}</span>
                 </li>
               ))}

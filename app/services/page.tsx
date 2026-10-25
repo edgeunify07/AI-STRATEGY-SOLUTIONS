@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ServiceCard } from "@/components/service-card";
 import { CTA } from "@/components/cta";
-import { Reveal } from "@/components/reveal";
+import { Reveal, RevealHeading } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
 import { SERVICES } from "@/lib/services";
 
@@ -18,9 +18,9 @@ export default function ServicesPage() {
         <div className="rule-grid pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
           <Badge variant="accent">Services</Badge>
-          <h1 className="display mt-5 max-w-2xl text-5xl sm:text-6xl">
+          <RevealHeading as="h1" className="display mt-5 max-w-2xl text-5xl sm:text-6xl">
             Six focused engagements, one way of working.
-          </h1>
+          </RevealHeading>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">
             Pick the one closest to your problem. Each page sets out the process, what you get, and
             the questions clients ask before signing.
