@@ -15,7 +15,7 @@ npm run build && npm start
 
 | Route | Notes |
 | --- | --- |
-| `/` | Hero (3D glass lens), services grid, 3D agent pipeline, principles, CTA |
+| `/` | GPU stage (pinned 3D centrepiece + service tour), 3D agent pipeline, principles, CTA |
 | `/services` | All six services |
 | `/services/[slug]` | One page per service: own 3D workflow object, capabilities, FAQ, next-service link |
 | `/work` | Case studies |
@@ -34,9 +34,14 @@ recolour their materials and environment to match.
 
 ## 3D
 
-- `components/three/HeroScene.tsx` — machined metal core with an emissive equator, wire shell,
-  three orbits of travelling motes and floating blocks. Studio lighting via `Environment` +
-  `Lightformer`, grounded with `ContactShadows`; the camera eases toward the pointer.
+- `components/three/GpuScene.tsx` — the centrepiece: a procedurally built GPU board (PCB,
+  heatsink and heat pipes, VRAM packages, capacitors, gold PCIe fingers) with a compute die of
+  14x14 instanced cores. Each service owns a vertical band of the die; the active band runs a
+  travelling wave while the rest of the die blinks over, a radial sprite spills heat onto the
+  board, and the matching signal trace lights up and carries a packet into the die. The board
+  turns with scroll progress and leans toward the live side. Driven by `components/sections/
+  gpu-stage.tsx`, which pins for one viewport per service, swaps the copy panel, and offers a
+  rail that jumps (and previews on hover).
 - `components/three/WorkflowScene.tsx` — the workflow object. Cards are connected by tube
   connectors with packets that run the chain segment by segment; the card the packet reaches
   lights up. Hover lifts and brightens a card, clicking it eases the camera in (click the

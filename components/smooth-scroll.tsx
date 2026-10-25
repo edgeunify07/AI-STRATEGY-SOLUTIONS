@@ -12,6 +12,8 @@ declare global {
   }
 }
 
+export type { Lenis };
+
 /** Inertial scrolling, wired into GSAP's ticker so ScrollTrigger stays in sync. */
 export function SmoothScroll() {
   const pathname = usePathname();

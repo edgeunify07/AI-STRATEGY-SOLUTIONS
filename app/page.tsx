@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Hero } from "@/components/sections/hero";
+import { GpuStage } from "@/components/sections/gpu-stage";
 import { Workflow3D } from "@/components/sections/workflow";
-import { ServiceCard } from "@/components/service-card";
 import { CTA } from "@/components/cta";
 import { Reveal, RevealHeading } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { SERVICES } from "@/lib/services";
 
 const CLIENTS = ["FINSERV", "NORTHCARE", "ATLAS LOGISTICS", "VERDE RETAIL", "HELIO BANK", "ORBIT SAAS"];
 
@@ -21,7 +19,7 @@ const PRINCIPLES = [
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <GpuStage />
 
       <section className="border-y border-border py-8">
         <div className="mx-auto max-w-6xl overflow-hidden px-5 sm:px-8 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
@@ -32,32 +30,6 @@ export default function HomePage() {
               </span>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-xl">
-              <Badge variant="accent">Services</Badge>
-              <RevealHeading className="display mt-5 text-4xl sm:text-5xl">Six ways we put AI to work</RevealHeading>
-              <p className="mt-4 text-muted-foreground">
-                Each one is a focused engagement with its own process, deliverables and numbers.
-                Open any of them to see how it actually runs.
-              </p>
-            </div>
-            <Button asChild variant="ghost">
-              <Link href="/services">
-                All services <ArrowRight />
-              </Link>
-            </Button>
-          </Reveal>
-
-          <Reveal stagger={0.08} className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s) => (
-              <ServiceCard key={s.slug} service={s} />
-            ))}
-          </Reveal>
         </div>
       </section>
 
