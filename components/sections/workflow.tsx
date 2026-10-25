@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Badge } from "@/components/ui/badge";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal, RevealHeading } from "@/components/reveal";
 import { useIsDark } from "@/components/use-is-dark";
 import type { WorkflowStep } from "@/components/three/WorkflowScene";
@@ -29,7 +29,7 @@ export function Workflow3D({
     <section className={`border-t border-border py-20 sm:py-28 ${className}`}>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="max-w-xl">
-          <Badge variant="accent">{eyebrow}</Badge>
+          <Eyebrow>{eyebrow}</Eyebrow>
           <RevealHeading className="display mt-5 text-4xl sm:text-5xl">{title}</RevealHeading>
           <p className="mt-4 text-muted-foreground">{description}</p>
         </Reveal>

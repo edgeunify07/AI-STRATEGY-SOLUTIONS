@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { GpuStage } from "@/components/sections/gpu-stage";
-import { Workflow3D } from "@/components/sections/workflow";
+import { ServicesBento } from "@/components/sections/services-bento";
+import { WorkflowRoadmap } from "@/components/sections/workflow-roadmap";
 import { CTA } from "@/components/cta";
 import { Reveal, RevealHeading } from "@/components/reveal";
-import { Badge } from "@/components/ui/badge";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Button } from "@/components/ui/button";
 
 const CLIENTS = ["FINSERV", "NORTHCARE", "ATLAS LOGISTICS", "VERDE RETAIL", "HELIO BANK", "ORBIT SAAS"];
@@ -33,15 +34,38 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Workflow3D
-        title="A live look at an agent pipeline"
-        description="This is the shape of nearly every system we ship: ingest, ground, decide, act — with a measurable outcome at the end of the wire."
-        steps={[
-          { label: "Ingest", detail: "Docs · calls · CRM" },
-          { label: "Ground", detail: "Retrieval index" },
-          { label: "Decide", detail: "Agent + tools" },
-          { label: "Check", detail: "Policy & eval" },
-          { label: "Act", detail: "API · email · ERP" },
+      <ServicesBento />
+
+      <WorkflowRoadmap
+        eyebrow="How It Works"
+        title="One Pipeline. Every Stage Accountable."
+        description="Nearly every system we deploy follows this path. Scroll to send a request through it."
+        stages={[
+          {
+            label: "Ingest",
+            body: "Requests arrive from email, phone, chat, documents, and your CRM—normalized into one format the system can reason over.",
+            tags: ["Email", "Voice", "Chat", "Documents", "CRM"],
+          },
+          {
+            label: "Ground",
+            body: "Relevant policy, history, and records are retrieved so every answer is anchored to your information, not the model's guesses.",
+            tags: ["Retrieval", "Policies", "History"],
+          },
+          {
+            label: "Decide",
+            body: "The agent chooses the next action: answer, look something up, or call one of your systems through a controlled tool.",
+            tags: ["Agent", "Tools", "Routing"],
+          },
+          {
+            label: "Check",
+            body: "Guardrails validate the decision against your rules. Low-confidence cases are routed to a person instead of guessed.",
+            tags: ["Guardrails", "Evaluation", "Human review"],
+          },
+          {
+            label: "Act",
+            body: "The work is completed in your systems and logged end to end—so every outcome is measurable and auditable.",
+            tags: ["APIs", "ERP", "Audit log"],
+          },
         ]}
       />
 
@@ -49,10 +73,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             <Reveal>
-              <Badge variant="accent">How we work</Badge>
-              <RevealHeading className="display mt-5 text-4xl sm:text-5xl">Four rules we don’t break</RevealHeading>
+              <Eyebrow>Our Approach</Eyebrow>
+              <RevealHeading className="display mt-5 text-4xl sm:text-5xl">Four Commitments. No Exceptions.</RevealHeading>
               <p className="mt-4 text-muted-foreground">
-                They&apos;re the reason our systems are still running a year after launch.
+                The standards behind every system we deploy—and the reason those systems are still running a year after launch.
               </p>
               <Button asChild variant="outline" className="mt-7">
                 <Link href="/about">More about us</Link>

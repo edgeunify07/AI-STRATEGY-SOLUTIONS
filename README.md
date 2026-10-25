@@ -15,7 +15,7 @@ npm run build && npm start
 
 | Route | Notes |
 | --- | --- |
-| `/` | GPU stage (pinned 3D centrepiece + service tour), 3D agent pipeline, principles, CTA |
+| `/` | Cube-field hero with pinned service tour, 3D services bento, neon roadmap, principles, CTA |
 | `/services` | All six services |
 | `/services/[slug]` | One page per service: own 3D workflow object, capabilities, FAQ, next-service link |
 | `/work` | Case studies |
@@ -24,9 +24,15 @@ npm run build && npm start
 | `/privacy`, `/terms` | Legal templates |
 | 404 | Custom not-found page |
 
+## Typography
+
+Follows intrinsicamerica.com: Playfair Display for headings and nav, DM Sans for body, DM Mono for
+eyebrows and the primary CTA. next/font exposes them as `--font-playfair`, `--font-dm-sans` and
+`--font-dm-mono`, mapped onto Tailwind's `font-display` / `font-sans` / `font-mono`.
+
 ## Theming
 
-Light and dark are driven by CSS custom properties in `app/globals.css` and switched by
+Dark is the default; light and dark are driven by CSS custom properties in `app/globals.css` and switched by
 `next-themes` (class strategy). `components/theme-toggle.tsx` adds a temporary
 `.theme-transition` class to `<html>` so colours crossfade over 420 ms instead of snapping;
 `prefers-reduced-motion` disables it. The 3D scenes receive the resolved theme as a prop and
@@ -34,27 +40,32 @@ recolour their materials and environment to match.
 
 ## 3D
 
-- `components/three/GpuScene.tsx` — the centrepiece: a layered chip package seen from a steep
-  isometric angle, built procedurally — a field of silicon packages running past the frame, a
-  stepped package base and platform, a glowing retaining wall, a green interposer with lit
-  traces, and a stacked die carrying 14x14 instanced compute cores. Scene fog fades the field
-  into the page for depth. Each service owns a vertical band of the die; the active band runs a
-  travelling wave while the rest of the die blinks over, a radial sprite spills heat onto the
-  board, and the matching signal trace lights up and carries a packet into the die. The board
-  turns with scroll progress and leans toward the live side. Driven by `components/sections/
-  gpu-stage.tsx`, which pins for one viewport per service, swaps the copy panel, and offers a
-  rail that jumps (and previews on hover).
-- `components/three/WorkflowScene.tsx` — the workflow object. Cards are connected by tube
-  connectors with packets that run the chain segment by segment; the card the packet reaches
-  lights up. Hover lifts and brightens a card, clicking it eases the camera in (click the
-  background to pull back), and dragging orbits the model. Three layouts (`shape` 0/1/2) give
-  each service page a distinct object; steps come from `lib/services.ts`. Camera distance and
-  model scale adapt to canvas width so nothing crops on phones.
+Visual direction follows the Luntra reference: dark monoliths, a glowing glass core, violet and
+amber rim light, neon edges, ember glow. Light mode renders the same scenes in ceramic tones.
 
-Labels are a DOM layer projected from world space each frame (not `drei/Html`, which dropped
-the first label on mount), so they stay crisp and themeable.
+- `components/three/CubeFieldScene.tsx` — the hero. A bowl-shaped field of etched metal monoliths
+  with neon edge strips, and a clear glass core (`MeshTransmissionMaterial`) holding a lit orb
+  whose point light spills onto the surrounding cubes. The six cubes around the core are the six
+  services: the live one rises, its edges and top light up, and it sends a packet into the core.
+  The camera orbits the core as the tour advances and leans toward the live cube. Bloom +
+  vignette; phones drop MSAA.
+- `components/sections/gpu-stage.tsx` — pins the hero for the service tour (intro 0.6 vh, then
+  0.55 vh per service), swaps the copy panel, and resolves clicks: a hovered service cube jumps
+  to that service, the core steps the tour forward. Clicks are handled at the DOM level from the
+  hover state the scene reports, because R3F's own click events did not fire reliably here.
+- `components/three/service-icons.tsx` + `components/three/IconCanvas.tsx` — one 3D icon per
+  service (split core, glass grid cube, ring cube, waveform slab, stacked panels, prism), drawn
+  through drei `View`s into a single fixed, transparent canvas mounted in the layout: six icons,
+  one WebGL context. Hovering a card energises its icon. Used by `ServiceCard` on the home bento
+  and `/services`.
+- `components/three/RoadmapScene.tsx` + `components/sections/workflow-roadmap.tsx` — the neon
+  workflow line. An orthographic camera works in section pixels, so the 3D tube and the DOM stage
+  labels share one grid; the tube's draw range follows scroll and a hot tip leads it.
+- `components/three/WorkflowScene.tsx` — the per-service pipeline on service pages: hover lifts a
+  card, click eases the camera to it. Also supports a scroll-scrubbed mode (`scrub` prop).
 
-Both scenes are loaded with `next/dynamic` (`ssr: false`) and mount only after the theme resolves.
+Labels in the workflow scene are a DOM layer projected from world space (not `drei/Html`, which
+dropped the first label on mount).
 
 ## Motion
 

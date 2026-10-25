@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CTA } from "@/components/cta";
 import { Reveal, RevealHeading } from "@/components/reveal";
-import { Badge } from "@/components/ui/badge";
+import { Eyebrow } from "@/components/ui/eyebrow";
 
 export const metadata: Metadata = {
   title: "About",
@@ -27,9 +27,9 @@ export default function AboutPage() {
       <section className="relative overflow-hidden border-b border-border">
         <div className="rule-grid pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
-          <Badge variant="accent">About us</Badge>
+          <Eyebrow>About AI Strategy Solutions</Eyebrow>
           <RevealHeading as="h1" className="display mt-5 max-w-3xl text-5xl sm:text-6xl">
-            Bridging complex AI and practical business.
+            Complex Technology. Practical Outcomes.
           </RevealHeading>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             We&apos;re a forward-thinking AI agency built around intelligent automation. Our mission
@@ -42,7 +42,7 @@ export default function AboutPage() {
       <section className="py-20 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
-            <h2 className="display text-4xl">Our approach</h2>
+            <h2 className="display text-4xl">A Human-Centered Approach.</h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
               Deliberately human-centered: solutions that are technically advanced, intuitive to
               use, ethical in how they handle data, and aligned to the goal you hired us for. Our
@@ -77,7 +77,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CTA title="Let's see if we're a fit." body="A 30-minute call, no deck. Tell us what's slow and we'll tell you honestly whether we can help." />
+      <CTA title="A Short Call. A Clear Answer." body="Thirty minutes, no deck. Tell us what's slowing your operations and we'll tell you honestly whether AI is the right tool." />
     </>
   );
 }

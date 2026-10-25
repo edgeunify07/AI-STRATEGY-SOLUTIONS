@@ -14,6 +14,10 @@ type Props = {
   dark: boolean;
   /** 0 = pipeline, 1 = ring, 2 = stacked layers */
   shape?: 0 | 1 | 2;
+  /** when given (0..1), scroll drives the packet and camera instead of the clock */
+  scrub?: React.RefObject<number>;
+  /** scrub mode: a card was clicked */
+  onStep?: (index: number) => void;
 };
 
 type Interaction = { hovered: number | null; selected: number | null; live: number };
@@ -56,11 +60,13 @@ function Packet({
   dark,
   offset,
   onSegment,
+  scrub,
 }: {
   curves: THREE.CatmullRomCurve3[];
   dark: boolean;
   offset: number;
   onSegment?: (segment: number, t: number) => void;
+  scrub?: React.RefObject<number>;
 }) {
   const core = useRef<THREE.Mesh>(null);
   const halo = useRef<THREE.Mesh>(null);
@@ -68,7 +74,9 @@ function Packet({
 
   useFrame(({ clock }) => {
     if (!core.current || curves.length === 0) return;
-    const loop = (clock.getElapsedTime() * 0.2 + offset) % 1;
+    const loop = scrub
+      ? THREE.MathUtils.clamp(scrub.current, 0, 0.999)
+      : (clock.getElapsedTime() * 0.2 + offset) % 1;
     const scaled = loop * curves.length;
     const segment = Math.min(Math.floor(scaled), curves.length - 1);
     const t = scaled - segment;
@@ -104,14 +112,12 @@ function Node({
   dark,
   interaction,
   register,
-  onSelect,
 }: {
   position: THREE.Vector3;
   index: number;
   dark: boolean;
   interaction: React.RefObject<Interaction>;
   register: (index: number, object: THREE.Object3D | null) => void;
-  onSelect: (index: number) => void;
 }) {
   const group = useRef<THREE.Group>(null);
   const body = useRef<THREE.Mesh>(null);
@@ -170,10 +176,6 @@ function Node({
         onPointerOut={() => {
           if (interaction.current.hovered === index) interaction.current.hovered = null;
           document.body.style.cursor = "";
-        }}
-        onClick={(e) => {
-          e.stopPropagation();
-          onSelect(index);
         }}
       >
         <RoundedBox
@@ -257,17 +259,16 @@ function Scene({
   steps,
   dark,
   shape = 0,
+  scrub,
   interaction,
   nodes,
   labels,
   selected,
-  onSelect,
 }: Props & {
   interaction: React.RefObject<Interaction>;
   nodes: React.RefObject<(THREE.Object3D | null)[]>;
   labels: React.RefObject<(HTMLDivElement | null)[]>;
   selected: number | null;
-  onSelect: (index: number) => void;
 }) {
   const group = useRef<THREE.Group>(null);
   const controls = useRef<OrbitControlsImpl>(null);
@@ -317,6 +318,7 @@ function Scene({
 
   // camera eases to the selected card, or back to the overview
   useEffect(() => {
+    if (scrub) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const focus = selected === null ? new THREE.Vector3(0, 0, 0) : points[selected];
     const dest =
@@ -345,12 +347,34 @@ function Scene({
       );
     }
     return () => tweens.forEach((t) => t.kill());
-  }, [selected, camera, points, baseZ]);
+  }, [selected, camera, points, baseZ, scrub]);
 
-  useFrame(({ clock }) => {
-    if (group.current && selected === null) {
-      group.current.rotation.y = Math.sin(clock.getElapsedTime() * 0.11) * 0.16;
+  const follow = useMemo(() => new THREE.Vector3(), []);
+  const lookAt = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame(({ clock, pointer }, delta) => {
+    if (!group.current) return;
+
+    if (!scrub) {
+      if (selected === null) group.current.rotation.y = Math.sin(clock.getElapsedTime() * 0.11) * 0.16;
+      return;
     }
+
+    // follow the packet: the camera dollies along the pipeline as the page scrolls
+    const k = Math.min(1, delta * 3);
+    const u = THREE.MathUtils.clamp(scrub.current, 0, 0.999) * curves.length;
+    const segment = Math.min(Math.floor(u), curves.length - 1);
+    follow.copy(curves[segment].getPoint(u - segment)).multiplyScalar(fit);
+
+    const desired = new THREE.Vector3(
+      follow.x * 0.85 + pointer.x * 0.5,
+      0.9 + follow.y * 0.3 + pointer.y * 0.3,
+      baseZ * 0.62,
+    );
+    camera.position.lerp(desired, k);
+    lookAt.lerp(new THREE.Vector3(follow.x * 0.9, follow.y * 0.4, 0), k);
+    camera.lookAt(lookAt);
+    group.current.rotation.y += (Math.sin(u * 0.6) * 0.12 - group.current.rotation.y) * k;
   });
 
   const accent = accentOf(dark);
@@ -381,19 +405,19 @@ function Scene({
             dark={dark}
             interaction={interaction}
             register={register}
-            onSelect={onSelect}
           />
         ))}
         <Packet
           curves={curves}
           dark={dark}
           offset={0}
+          scrub={scrub}
           onSegment={(segment, t) => {
             interaction.current.live =
               t > 0.55 ? Math.min(segment + 1, steps.length - 1) : segment;
           }}
         />
-        <Packet curves={curves} dark={dark} offset={0.5} />
+        {!scrub && <Packet curves={curves} dark={dark} offset={0.5} />}
       </group>
 
       <LabelProjector nodes={nodes} labels={labels} interaction={interaction} />
@@ -414,6 +438,7 @@ function Scene({
         <Lightformer intensity={dark ? 1.2 : 2} position={[-5, 1, 2]} scale={[4, 6, 1]} />
       </Environment>
 
+      {!scrub && (
       <OrbitControls
         ref={controls}
         enableZoom={false}
@@ -424,17 +449,22 @@ function Scene({
         enableDamping
         dampingFactor={0.06}
       />
+      )}
     </>
   );
 }
 
-export default function WorkflowScene({ steps, dark, shape = 0 }: Props) {
+export default function WorkflowScene({ steps, dark, shape = 0, scrub, onStep }: Props) {
   const interaction = useRef<Interaction>({ hovered: null, selected: null, live: 0 });
   const nodes = useRef<(THREE.Object3D | null)[]>([]);
   const labels = useRef<(HTMLDivElement | null)[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
 
   const handleSelect = (index: number) => {
+    if (scrub) {
+      onStep?.(index);
+      return;
+    }
     setSelected((current) => {
       const next = current === index ? null : index;
       interaction.current.selected = next;
@@ -443,27 +473,34 @@ export default function WorkflowScene({ steps, dark, shape = 0 }: Props) {
   };
 
   return (
-    <div className="relative h-full w-full">
+    <div
+      className="relative h-full w-full"
+      onClick={() => {
+        // resolved from hover state: R3F's own click events don't fire reliably here
+        const { hovered } = interaction.current;
+        if (hovered !== null) handleSelect(hovered);
+        else if (!scrub) {
+          interaction.current.selected = null;
+          setSelected(null);
+        }
+      }}
+    >
       <Canvas
         shadows
         camera={{ position: [0, 0.3, 7.1], fov: 44 }}
         dpr={[1, 1.7]}
         gl={{ alpha: true, antialias: true }}
-        onPointerMissed={() => {
-          interaction.current.selected = null;
-          setSelected(null);
-        }}
       >
         <Suspense fallback={null}>
           <Scene
             steps={steps}
             dark={dark}
             shape={shape}
+            scrub={scrub}
             interaction={interaction}
             nodes={nodes}
             labels={labels}
             selected={selected}
-            onSelect={handleSelect}
           />
         </Suspense>
       </Canvas>

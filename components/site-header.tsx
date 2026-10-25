@@ -45,7 +45,7 @@ export function SiteHeader() {
           <span className="grid h-7 w-7 place-items-center rounded-md bg-primary">
             <span className="h-2 w-2 rounded-[2px] bg-primary-foreground transition-transform duration-300 group-hover:rotate-45" />
           </span>
-          <span className="text-[15px] font-semibold tracking-tight">AI Strategy Solutions</span>
+          <span className="flex flex-col leading-none"><span className="text-[15px] font-semibold tracking-tight">AI STRATEGY</span><span className="eyebrow mt-1 text-[0.58rem] text-muted-foreground">Solutions</span></span>
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
@@ -54,7 +54,7 @@ export function SiteHeader() {
               key={item.href}
               href={item.href}
               className={cn(
-                "group relative rounded-full px-3.5 py-2 text-sm transition-colors duration-300",
+                "group relative rounded-full px-3.5 py-2 font-display text-[1.02rem] transition-colors duration-300",
                 pathname === item.href || pathname.startsWith(item.href + "/")
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -75,11 +75,13 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Magnetic className="hidden sm:inline-block" strength={0.25}>
-            <Button asChild size="sm">
-              <Link href="/contact">Book a call</Link>
-            </Button>
-          </Magnetic>
+          <span className="hidden sm:inline-block">
+            <Magnetic strength={0.25}>
+              <Button asChild size="sm">
+                <Link href="/contact">Talk to an expert</Link>
+              </Button>
+            </Magnetic>
+          </span>
           <Button
             variant="ghost"
             size="icon"
@@ -118,7 +120,7 @@ export function SiteHeader() {
               </Link>
             ))}
             <Button asChild className="mt-4 w-full">
-              <Link href="/contact">Book a call</Link>
+              <Link href="/contact">Talk to an expert</Link>
             </Button>
           </div>
         </div>

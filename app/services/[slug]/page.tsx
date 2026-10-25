@@ -7,6 +7,7 @@ import { ServiceIcon } from "@/components/service-icon";
 import { CTA } from "@/components/cta";
 import { Reveal, RevealHeading } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -96,7 +97,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <Workflow3D
         eyebrow="The process"
-        title={`Inside the ${service.name} process`}
+        title={`One Process. Every Stage Visible.`}
         description="Every stage below is something you can see and sign off on. Drag the model to look around it."
         steps={service.workflow}
         shape={service.shape}
@@ -106,7 +107,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="border-t border-border py-20 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-2">
           <Reveal>
-            <Badge variant="accent">What&apos;s included</Badge>
+            <Eyebrow>What&apos;s included</Eyebrow>
             <h2 className="display mt-5 text-4xl">Capabilities</h2>
             <ul className="mt-8 space-y-3">
               {service.capabilities.map((c) => (
@@ -122,7 +123,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </Reveal>
 
           <Reveal delay={0.1}>
-            <Badge variant="accent">Questions</Badge>
+            <Eyebrow>Questions</Eyebrow>
             <h2 className="display mt-5 text-4xl">Before you ask</h2>
             <Accordion type="single" collapsible className="mt-6">
               {service.faq.map((f) => (
@@ -151,7 +152,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <CTA title={`Ready to talk ${service.name.toLowerCase()}?`} />
+      <CTA title={`${service.name}. Built Around Your Operations.`} />
     </>
   );
 }

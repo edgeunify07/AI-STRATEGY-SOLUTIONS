@@ -5,8 +5,8 @@ import { Magnetic } from "@/components/magnetic";
 import { Reveal } from "@/components/reveal";
 
 export function CTA({
-  title = "Tell us the process that hurts.",
-  body = "Send over the workflow you'd most like to hand off. We'll come back with an honest read on whether AI is the right tool for it.",
+  title = "Your Operations. Our Responsibility.",
+  body = "Partner with a team that designs, deploys, and stays accountable for the AI running inside your business.",
 }: {
   title?: string;
   body?: string;
@@ -26,13 +26,15 @@ export function CTA({
               <Magnetic>
                 <Button asChild size="lg">
                   <Link href="/contact">
-                    Book a free consultation <ArrowRight />
+                    Talk to an expert <ArrowRight />
                   </Link>
                 </Button>
               </Magnetic>
               <Magnetic strength={0.22}>
                 <Button asChild size="lg" variant="outline">
-                  <Link href="/work">See our work</Link>
+                  <Link href="/work">
+                    View case studies <ArrowRight />
+                  </Link>
                 </Button>
               </Magnetic>
             </div>
