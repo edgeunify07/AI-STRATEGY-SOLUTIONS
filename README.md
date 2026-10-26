@@ -1,4 +1,4 @@
-# AI Strategy Solution — website
+.# AI Strategy Solution — website
 
 Next.js 15 (App Router) · React 19 · Tailwind CSS v4 · shadcn-style UI · three.js /
 react-three-fiber · GSAP · next-themes.
