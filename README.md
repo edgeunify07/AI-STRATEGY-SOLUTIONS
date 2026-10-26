@@ -57,7 +57,9 @@ recolour their materials and environment to match.
 ## 3D
 
 Visual direction follows the Luntra reference: dark monoliths, a glowing glass core, violet and
-amber rim light, neon edges, ember glow. Light mode renders the same scenes in ceramic tones.
+rose rim light, neon edges, and a purplish-pink accent. Light mode renders the same scenes in
+ceramic tones. Scene colours come from `components/three/palette.ts`, kept in step with the
+`--primary` token in `app/globals.css` (`#e35fe6` dark, `#b026b5` light).
 
 - `components/three/CubeFieldScene.tsx` — the hero. A bowl-shaped field of etched metal monoliths
   with neon edge strips, and a clear glass core (`MeshTransmissionMaterial`) holding a lit orb
@@ -69,11 +71,15 @@ amber rim light, neon edges, ember glow. Light mode renders the same scenes in c
   0.55 vh per service), swaps the copy panel, and resolves clicks: a hovered service cube jumps
   to that service, the core steps the tour forward. Clicks are handled at the DOM level from the
   hover state the scene reports, because R3F's own click events did not fire reliably here.
-- `components/three/service-icons.tsx` + `components/three/IconCanvas.tsx` — one 3D icon per
-  service (split core, glass grid cube, ring cube, waveform slab, stacked panels, prism), drawn
-  through drei `View`s into a single fixed, transparent canvas mounted in the layout: six icons,
-  one WebGL context. Hovering a card energises its icon. Used by `ServiceCard` on the home bento
-  and `/services`.
+- `components/three/service-icons.tsx` + `components/three/IconCanvas.tsx` — an animated scene
+  per service that shows what the service does: a neural net with signals firing through it (AI
+  Development), meshing gears stamping documents on a belt (Process Automation), chat bubbles
+  with a typing indicator (Chatbots), a microphone sending out sound waves (Voice Agents), a
+  phone with a scrolling feed and a component lifting off the screen (App Development), and a bar
+  chart with a trend line drawing over it (AI Consulting). All drawn through drei `View`s into
+  one fixed, transparent canvas mounted in the layout: six scenes, one WebGL context. Hovering a
+  card speeds its scene up and brightens it. Used by `ServiceCard` on the home grid and
+  `/services`.
 - `components/three/RoadmapScene.tsx` + `components/sections/workflow-roadmap.tsx` — the neon
   workflow line. An orthographic camera works in section pixels, so the 3D tube and the DOM stage
   labels share one grid; the tube's draw range follows scroll and a hot tip leads it.

@@ -6,10 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SERVICES } from "@/lib/services";
 
-/** Luntra-style bento: one featured capability, five around it, each with its own 3D icon. */
+/** The six services as equal cards, each with an animated 3D scene of what the service does. */
 export function ServicesBento() {
-  const [featured, ...rest] = SERVICES;
-
   return (
     <section className="relative overflow-hidden border-t border-border py-24 sm:py-32">
       <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-[46rem] -translate-x-1/2 rounded-full bg-[var(--glow)] blur-[140px]" />
@@ -26,11 +24,8 @@ export function ServicesBento() {
         </Reveal>
 
         <Reveal stagger={0.08} className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="sm:col-span-2 lg:col-span-1 lg:row-span-2">
-            <ServiceCard service={featured} index={0} featured />
-          </div>
-          {rest.map((service, i) => (
-            <ServiceCard key={service.slug} service={service} index={i + 1} />
+          {SERVICES.map((service, i) => (
+            <ServiceCard key={service.slug} service={service} index={i} />
           ))}
         </Reveal>
 

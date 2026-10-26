@@ -6,6 +6,7 @@ import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { etchTexture } from "./chip-textures";
+import { accent, accentHot, accentSoft, rose, violet } from "./palette";
 
 export type StageState = {
   progress: number;
@@ -23,9 +24,9 @@ type Props = {
   onHover?: (region: number | null, x: number, y: number) => void;
 };
 
-const EMBER = (dark: boolean) => (dark ? "#ff4d1f" : "#e2490f");
-const VIOLET = (dark: boolean) => (dark ? "#7c5cff" : "#6d4fe0");
-const AMBER = "#ffb347";
+const EMBER = accent;
+const VIOLET = violet;
+const AMBER = rose;
 const BG = (dark: boolean) => (dark ? "#060508" : "#f6f4f1");
 
 const SIZE = 1.7; // monolith footprint
@@ -365,7 +366,7 @@ function Core({ dark, state }: { dark: boolean; state: React.RefObject<StageStat
           distortionScale={0.2}
           temporalDistortion={0.05}
           color="#ffffff"
-          attenuationColor="#ffd9cc"
+          attenuationColor="#f6dcf8"
           attenuationDistance={6}
           background={new THREE.Color(BG(dark))}
         />
@@ -374,7 +375,7 @@ function Core({ dark, state }: { dark: boolean; state: React.RefObject<StageStat
       {/* lit edges on the glass */}
       <lineSegments ref={frame}>
         <edgesGeometry args={[new THREE.BoxGeometry(1.66, 1.66, 1.66)]} />
-        <lineBasicMaterial color={dark ? "#ffc2ad" : "#ff9a7a"} transparent opacity={0.85} toneMapped={false} />
+        <lineBasicMaterial color={accentSoft(dark)} transparent opacity={0.85} toneMapped={false} />
       </lineSegments>
 
       {/* glowing orb inside */}
@@ -392,7 +393,7 @@ function Core({ dark, state }: { dark: boolean; state: React.RefObject<StageStat
         {[0, 1].map((i) => (
           <mesh key={i} position={[Math.cos(i * Math.PI) * 0.58, 0.14 - i * 0.28, Math.sin(i * Math.PI) * 0.58]}>
             <sphereGeometry args={[0.11, 24, 24]} />
-            <meshStandardMaterial color="#ff8a6a" emissive={ember} emissiveIntensity={1.6} toneMapped={false} />
+            <meshStandardMaterial color={accentHot} emissive={ember} emissiveIntensity={1.6} toneMapped={false} />
           </mesh>
         ))}
       </group>

@@ -4,6 +4,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { accent, accentHot, accentSoft } from "./palette";
 
 export type RoadmapState = {
   /** section-relative pixel offset of the canvas's top edge */
@@ -20,7 +21,7 @@ type Props = {
   width: number;
 };
 
-const EMBER = (dark: boolean) => (dark ? "#ff3d14" : "#e2490f");
+const EMBER = accent;
 const BG = (dark: boolean) => (dark ? "#060508" : "#f6f4f1");
 const SEGMENTS = 900;
 const RADIAL = 12;
@@ -127,7 +128,7 @@ function Neon({ dark, state, anchors }: Omit<Props, "width">) {
         />
       </mesh>
       <mesh ref={core} geometry={geometries.core}>
-        <meshBasicMaterial color={dark ? "#ff8a66" : "#d9400c"} toneMapped={false} />
+        <meshBasicMaterial color={dark ? accentSoft(true) : accent(false)} toneMapped={false} />
       </mesh>
       <sprite ref={tip}>
         <spriteMaterial
@@ -142,7 +143,7 @@ function Neon({ dark, state, anchors }: Omit<Props, "width">) {
       </sprite>
       <mesh ref={tipCore}>
         <sphereGeometry args={[6, 24, 24]} />
-        <meshBasicMaterial color={dark ? "#fff1ea" : "#ff6a3d"} toneMapped={false} />
+        <meshBasicMaterial color={dark ? accentHot : accentSoft(false)} toneMapped={false} />
       </mesh>
     </group>
   );

@@ -5,6 +5,7 @@ import { ContactShadows, Environment, Lightformer, OrbitControls, RoundedBox } f
 import { gsap } from "gsap";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import { accent } from "./palette";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 
 export type WorkflowStep = { label: string; detail: string };
@@ -22,7 +23,7 @@ type Props = {
 
 type Interaction = { hovered: number | null; selected: number | null; live: number };
 
-const accentOf = (dark: boolean) => (dark ? "#ff6a33" : "#e2490f");
+const accentOf = accent;
 
 function layout(i: number, n: number, shape: number): THREE.Vector3 {
   if (shape === 1) {
