@@ -11,7 +11,7 @@ export function SiteFooter() {
             <Link
               href="/"
               data-brand-link
-              aria-label="AI Strategy Solutions — home"
+              aria-label="AI Strategy Solution — home"
               className="-m-2 inline-block rounded-md p-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <BrandLogo className="h-8 w-auto" />
@@ -85,7 +85,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} AI Strategy Solutions. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} AI Strategy Solution. All rights reserved.</p>
           <p>Built in San Francisco.</p>
         </div>
       </div>

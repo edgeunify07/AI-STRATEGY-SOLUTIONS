@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   title: "Terms",
-  description: "The terms that apply to use of the AI Strategy Solutions website.",
+  description: "The terms that apply to use of the AI Strategy Solution website.",
 };
 
 export default function TermsPage() {
@@ -26,7 +26,7 @@ export default function TermsPage() {
         },
         {
           h: "Intellectual property",
-          p: "Site design, copy and marks belong to AI Strategy Solutions. Ownership of deliverables produced during an engagement is set out in your contract — by default, you own what we build for you.",
+          p: "Site design, copy and marks belong to AI Strategy Solution. Ownership of deliverables produced during an engagement is set out in your contract — by default, you own what we build for you.",
         },
         {
           h: "Liability",

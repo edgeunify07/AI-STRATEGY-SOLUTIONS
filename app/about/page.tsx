@@ -27,7 +27,7 @@ export default function AboutPage() {
       <section className="relative overflow-hidden border-b border-border">
         <div className="rule-grid pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
-          <Eyebrow>About AI Strategy Solutions</Eyebrow>
+          <Eyebrow>About AI Strategy Solution</Eyebrow>
           <RevealHeading as="h1" className="display mt-5 max-w-3xl text-5xl sm:text-6xl">
             Complex Technology. Practical Outcomes.
           </RevealHeading>

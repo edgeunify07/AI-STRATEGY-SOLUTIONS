@@ -2,7 +2,7 @@ import { LOGO_VIEWBOX, MARK, MARK_VIEWBOX, WORDMARK, WORDMARK_DOT } from "@/lib/
 import { cn } from "@/lib/utils";
 
 /**
- * The AI Strategy Solutions logo as live vector paths. Fill is `currentColor`, so it follows
+ * The AI Strategy Solution logo as live vector paths. Fill is `currentColor`, so it follows
  * the theme with no background; each part is addressable so the lockup can animate. Hover and
  * intro choreography live in `globals.css` under `.brand-logo`, keyed off a `[data-brand-link]`
  * ancestor.
@@ -21,7 +21,7 @@ export function BrandLogo({
     <svg
       viewBox={variant === "full" ? LOGO_VIEWBOX : MARK_VIEWBOX}
       role="img"
-      aria-label="AI Strategy Solutions"
+      aria-label="AI Strategy Solution"
       fill="currentColor"
       fillRule="evenodd"
       className={cn("brand-logo block h-auto overflow-visible", intro && "brand-logo--intro", className)}

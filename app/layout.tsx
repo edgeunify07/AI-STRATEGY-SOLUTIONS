@@ -25,13 +25,13 @@ const mono = DM_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://aistrategysolution.com"),
   title: {
-    default: "AI Strategy Solutions — AI agents, automation and voice",
-    template: "%s · AI Strategy Solutions",
+    default: "AI Strategy Solution — AI agents, automation and voice",
+    template: "%s · AI Strategy Solution",
   },
   description:
     "We design, build and run intelligent chatbots, voice agents and process automation — wired into real systems and measured against real numbers.",
   openGraph: {
-    title: "AI Strategy Solutions",
+    title: "AI Strategy Solution",
     description:
       "Agents, automation and voice systems — designed, built and supported end to end.",
     type: "website",

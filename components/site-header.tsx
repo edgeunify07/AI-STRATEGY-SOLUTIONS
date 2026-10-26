@@ -45,7 +45,7 @@ export function SiteHeader() {
         <Link
           href="/"
           data-brand-link
-          aria-label="AI Strategy Solutions — home"
+          aria-label="AI Strategy Solution — home"
           className="-m-2 rounded-md p-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <BrandLogo intro className="h-[22px] w-auto sm:h-7" />

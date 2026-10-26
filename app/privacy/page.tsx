@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "How AI Strategy Solutions collects, uses and protects your information.",
+  description: "How AI Strategy Solution collects, uses and protects your information.",
 };
 
 export default function PrivacyPage() {
