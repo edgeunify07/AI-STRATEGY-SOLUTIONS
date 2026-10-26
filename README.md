@@ -40,6 +40,12 @@ the wordmark — is its own path, which drives the interaction (`.brand-logo` in
 `variant="mark"` renders the monogram alone. `app/icon.svg` is the favicon: the same mark, with
 its colour switched by `prefers-color-scheme`.
 
+## Share image
+
+`app/opengraph-image.tsx` renders the 1200x630 card from the real logo paths (not text), so
+Vercel deployment previews, link unfurls and search results all carry the mark.
+`app/twitter-image.tsx` re-exports it.
+
 ## Palette
 
 Enterprise azure-indigo on slate neutrals: `--primary` is `#1d4ed8` in light and `#5b8cff` in
@@ -85,8 +91,9 @@ background (`BG`) must match `--background`, or the canvas shows as a panel agai
   phone with a scrolling feed and a component lifting off the screen (App Development), and a bar
   chart with a trend line drawing over it (AI Consulting). All drawn through drei `View`s into
   one fixed, transparent canvas mounted in the layout: six scenes, one WebGL context. Hovering a
-  card speeds its scene up and brightens it. Used by `ServiceCard` on the home grid and
-  `/services`.
+  scene runs on its own loop and deliberately does not react to hover, so nothing shifts under
+  the pointer — only the card's border, glow and arrow respond. Used by `ServiceCard` on the home
+  grid and `/services`.
 - `components/three/RoadmapScene.tsx` + `components/sections/workflow-roadmap.tsx` — the neon
   workflow line. An orthographic camera works in section pixels, so the 3D tube and the DOM stage
   labels share one grid; the tube's draw range follows scroll and a hot tip leads it.

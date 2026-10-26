@@ -7,10 +7,14 @@ import * as THREE from "three";
 import type { Service } from "@/lib/services";
 import { accent, accentHot, accentSoft, violet } from "./palette";
 
-/** shared between the DOM card and its 3D scene: hover drives the scene's energy */
-export type IconSignal = { hover: boolean };
+type IconProps = { dark: boolean };
 
-type IconProps = { dark: boolean; signal: React.RefObject<IconSignal> };
+/**
+ * Scenes animate on their own loop rather than reacting to hover, so nothing jumps
+ * when the pointer crosses a card. Kept as a ref-shaped constant so the per-scene
+ * maths below reads the same as before, with the hover term always zero.
+ */
+const IDLE: React.RefObject<number> = { current: 0 };
 
 /* ------------------------------------------------------------ shared --- */
 
@@ -34,17 +38,7 @@ function glowTexture() {
 let sharedGlow: THREE.CanvasTexture | null = null;
 const glowMap = () => (sharedGlow ??= glowTexture());
 
-/** Eased 0..1 "energy" from hover; every scene speeds up and brightens with it. */
-function useEnergy(signal: React.RefObject<IconSignal>) {
-  const energy = useRef(0);
-  useFrame((_, delta) => {
-    const target = signal.current.hover ? 1 : 0;
-    energy.current += (target - energy.current) * Math.min(1, delta * 4);
-  });
-  return energy;
-}
-
-/** Shared clock that runs faster while the card is hovered. */
+/** Scene clock. */
 function usePace(energy: React.RefObject<number>, boost = 1.2) {
   const time = useRef(0);
   useFrame((_, delta) => {
@@ -101,8 +95,8 @@ function Lit({ dark, opacity = 1 }: { dark: boolean; opacity?: number }) {
 
 /* ---------------------------------------- 1. AI Development: neural net --- */
 
-function NeuralNet({ dark, signal }: IconProps) {
-  const energy = useEnergy(signal);
+function NeuralNet({ dark }: IconProps) {
+  const energy = IDLE;
   const time = usePace(energy, 1.5);
   const group = useRef<THREE.Group>(null);
   const nodeMats = useRef<THREE.MeshStandardMaterial[]>([]);
@@ -241,8 +235,8 @@ function gearGeometry(teeth: number, outer: number, inner: number, depth: number
   return geometry;
 }
 
-function Gears({ dark, signal }: IconProps) {
-  const energy = useEnergy(signal);
+function Gears({ dark }: IconProps) {
+  const energy = IDLE;
   const time = usePace(energy, 1.6);
   const big = useRef<THREE.Mesh>(null);
   const small = useRef<THREE.Mesh>(null);
@@ -371,8 +365,8 @@ function bubbleGeometry(width: number, height: number, tailRight: boolean) {
   return geometry;
 }
 
-function ChatBubbles({ dark, signal }: IconProps) {
-  const energy = useEnergy(signal);
+function ChatBubbles({ dark }: IconProps) {
+  const energy = IDLE;
   const time = usePace(energy, 1.4);
   const user = useRef<THREE.Group>(null);
   const bot = useRef<THREE.Group>(null);
@@ -465,8 +459,8 @@ function ChatBubbles({ dark, signal }: IconProps) {
 
 /* ------------------------------------- 4. Voice Agents: mic + waves --- */
 
-function Microphone({ dark, signal }: IconProps) {
-  const energy = useEnergy(signal);
+function Microphone({ dark }: IconProps) {
+  const energy = IDLE;
   const time = usePace(energy, 1.4);
   const waves = useRef<THREE.Mesh[]>([]);
   const head = useRef<THREE.MeshStandardMaterial>(null);
@@ -542,8 +536,8 @@ function Microphone({ dark, signal }: IconProps) {
 
 /* -------------------------------------- 5. App Development: phone UI --- */
 
-function Phone({ dark, signal }: IconProps) {
-  const energy = useEnergy(signal);
+function Phone({ dark }: IconProps) {
+  const energy = IDLE;
   const time = usePace(energy, 1.3);
   const cards = useRef<THREE.Group[]>([]);
   const floater = useRef<THREE.Group>(null);
@@ -649,8 +643,8 @@ function Phone({ dark, signal }: IconProps) {
 
 /* ------------------------------------ 6. AI Consulting: growth chart --- */
 
-function GrowthChart({ dark, signal }: IconProps) {
-  const energy = useEnergy(signal);
+function GrowthChart({ dark }: IconProps) {
+  const energy = IDLE;
   const time = usePace(energy, 1.2);
   const bars = useRef<THREE.Mesh[]>([]);
   const caps = useRef<THREE.Mesh[]>([]);
@@ -757,13 +751,11 @@ const SCENES: Record<Service["icon"], (props: IconProps) => React.JSX.Element> =
 export function ServiceIcon3D({
   icon,
   dark,
-  signal,
   className,
   distance = 5,
 }: {
   icon: Service["icon"];
   dark: boolean;
-  signal: React.RefObject<IconSignal>;
   className?: string;
   /** camera distance: larger stages can stand further back */
   distance?: number;
@@ -781,7 +773,7 @@ export function ServiceIcon3D({
         <Lightformer intensity={1.4} color={violet(dark)} position={[-5, 1, 2]} scale={[3, 5, 1]} />
         <Lightformer intensity={1.4} color={accent(dark)} position={[5, 0, 2]} scale={[3, 5, 1]} />
       </Environment>
-      <Scene dark={dark} signal={signal} />
+      <Scene dark={dark} />
     </View>
   );
 }

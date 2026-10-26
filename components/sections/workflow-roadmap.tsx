@@ -11,9 +11,9 @@ const RoadmapScene = dynamic(() => import("@/components/three/RoadmapScene"), { 
 
 export type RoadmapStage = { label: string; body: string; tags: string[] };
 
-const HEADER = 360; // px reserved for the heading
-const STEP = 380; // px of scrolling per stage
-const FOOTER = 260;
+const HEADER = 230; // px reserved for the heading
+const STEP = 235; // px between stages along the line
+const FOOTER = 150;
 
 /**
  * A neon line that draws itself down the page as you scroll, passing through each
@@ -44,7 +44,7 @@ export function WorkflowRoadmap({
   // stage positions in section pixels; alternate sides on wide screens
   const layout = useMemo(() => {
     const centre = width / 2;
-    const amplitude = narrow ? 0 : Math.min(260, width * 0.2);
+    const amplitude = narrow ? 0 : Math.min(190, width * 0.16);
     const spine = narrow ? 28 : centre;
     return stages.map((_, i) => {
       const y = HEADER + i * STEP + STEP / 2;
@@ -57,7 +57,7 @@ export function WorkflowRoadmap({
     if (!width) return [];
     const spine = narrow ? 28 : width / 2;
     return [
-      [spine, HEADER - 80],
+      [spine, HEADER - 60],
       ...layout.map((p) => [p.x, p.y] as [number, number]),
       [spine, height - 40],
     ];
@@ -120,10 +120,10 @@ export function WorkflowRoadmap({
       </div>
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <div className={cn("pt-24", narrow ? "pl-10" : "mx-auto max-w-2xl text-center")}>
+        <div className={cn("pt-16", narrow ? "pl-10" : "mx-auto max-w-2xl text-center")}>
           <Eyebrow className={narrow ? "" : "justify-center"}>{eyebrow}</Eyebrow>
-          <h2 className="display mt-5 text-4xl sm:text-5xl">{title}</h2>
-          <p className="mt-4 text-muted-foreground">{description}</p>
+          <h2 className="display mt-4 text-3xl sm:text-4xl">{title}</h2>
+          <p className="mt-3 text-sm text-muted-foreground">{description}</p>
         </div>
       </div>
 
@@ -137,8 +137,8 @@ export function WorkflowRoadmap({
         const style: React.CSSProperties = narrow
           ? { top: p.y, left: 56, right: 20, transform: "translateY(-50%)" }
           : outside
-            ? { top: p.y, left: p.x + 56, width: 340, transform: "translateY(-50%)" }
-            : { top: p.y, right: width - p.x + 56, width: 340, transform: "translateY(-50%)", textAlign: "right" };
+            ? { top: p.y, left: p.x + 44, width: 300, transform: "translateY(-50%)" }
+            : { top: p.y, right: width - p.x + 44, width: 300, transform: "translateY(-50%)", textAlign: "right" };
 
         return (
           <div
@@ -152,9 +152,9 @@ export function WorkflowRoadmap({
             <p className={cn("eyebrow text-[0.62rem]", live ? "text-primary" : "text-muted-foreground")}>
               Stage {String(i + 1).padStart(2, "0")}
             </p>
-            <h3 className="display mt-2 text-3xl">{stage.label}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{stage.body}</p>
-            <div className={cn("mt-4 flex flex-wrap gap-2", !narrow && p.side < 0 && "justify-end")}>
+            <h3 className="display mt-1.5 text-2xl">{stage.label}</h3>
+            <p className="mt-2 text-[0.8rem] leading-relaxed text-muted-foreground">{stage.body}</p>
+            <div className={cn("mt-3 flex flex-wrap gap-1.5", !narrow && p.side < 0 && "justify-end")}>
               {stage.tags.map((tag, t) => (
                 <span
                   key={tag}
