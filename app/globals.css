@@ -349,3 +349,11 @@
     0 0 0 16px color-mix(in oklab, var(--tint) 4%, transparent),
     0 18px 40px -26px color-mix(in oklab, var(--tint) 80%, transparent);
 }
+
+.tint-check {
+  color: color-mix(in oklab, var(--tint) 76%, var(--foreground));
+}
+
+.tint-rule {
+  border-color: color-mix(in oklab, var(--tint) 22%, var(--border));
+}
