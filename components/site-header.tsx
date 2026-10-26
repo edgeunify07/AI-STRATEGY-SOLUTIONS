@@ -81,7 +81,7 @@ export function SiteHeader() {
           <span className="hidden sm:inline-block">
             <Magnetic strength={0.25}>
               <Button asChild size="sm">
-                <Link href="/contact">Talk to an expert</Link>
+                <Link href="/contact">Book a call</Link>
               </Button>
             </Magnetic>
           </span>
@@ -123,7 +123,7 @@ export function SiteHeader() {
               </Link>
             ))}
             <Button asChild className="mt-4 w-full">
-              <Link href="/contact">Talk to an expert</Link>
+              <Link href="/contact">Book a call</Link>
             </Button>
           </div>
         </div>

@@ -26,7 +26,7 @@ export function CTA({
               <Magnetic>
                 <Button asChild size="lg">
                   <Link href="/contact">
-                    Talk to an expert <ArrowRight />
+                    Book a call <ArrowRight />
                   </Link>
                 </Button>
               </Magnetic>

@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "rounded-full bg-primary font-mono text-[0.78rem] uppercase tracking-[0.18em] text-primary-foreground shadow-[0_2px_0_0_color-mix(in_oklab,var(--primary)_60%,black),0_10px_24px_-14px_var(--primary)] hover:shadow-[0_2px_0_0_color-mix(in_oklab,var(--primary)_60%,black),0_16px_34px_-14px_var(--primary)] active:shadow-[0_0_0_0_transparent] before:absolute before:inset-0 before:-translate-x-full before:bg-[linear-gradient(110deg,transparent,rgba(255,255,255,0.3),transparent)] before:transition-transform before:duration-700 hover:before:translate-x-full [&_svg]:box-content [&_svg]:rounded-full [&_svg]:bg-black/15 [&_svg]:p-1",
+          "rounded-full bg-primary font-sans font-semibold tracking-[-0.01em] text-primary-foreground shadow-[0_2px_0_0_color-mix(in_oklab,var(--primary)_60%,black),0_10px_24px_-14px_var(--primary)] hover:shadow-[0_2px_0_0_color-mix(in_oklab,var(--primary)_60%,black),0_16px_34px_-14px_var(--primary)] active:shadow-[0_0_0_0_transparent] before:absolute before:inset-0 before:-translate-x-full before:bg-[linear-gradient(110deg,transparent,rgba(255,255,255,0.3),transparent)] before:transition-transform before:duration-700 hover:before:translate-x-full [&_svg]:box-content [&_svg]:rounded-full [&_svg]:bg-black/15 [&_svg]:p-1",
         outline:
           "border border-foreground/25 bg-transparent text-foreground hover:border-primary hover:text-primary [&_svg]:box-content [&_svg]:rounded-full [&_svg]:border [&_svg]:border-current [&_svg]:p-0.5",
         secondary: "bg-secondary text-secondary-foreground hover:bg-muted",
