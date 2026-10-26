@@ -5,6 +5,7 @@ import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { accent, accentHot, accentSoft } from "./palette";
+import { FrameDriver } from "./frame-driver";
 
 export type RoadmapState = {
   /** section-relative pixel offset of the canvas's top edge */
@@ -151,8 +152,9 @@ function Neon({ dark, state, anchors }: Omit<Props, "width">) {
 
 export default function RoadmapScene({ dark, state, anchors, width }: Props) {
   return (
-    <Canvas dpr={[1, 1.5]} gl={{ alpha: false, antialias: true }} style={{ width }}>
+    <Canvas frameloop="never" dpr={[1, 1.5]} gl={{ alpha: false, antialias: true }} style={{ width }}>
       <color attach="background" args={[BG(dark)]} />
+      <FrameDriver />
       <PixelCamera state={state} />
       <Neon dark={dark} state={state} anchors={anchors} />
       <EffectComposer enableNormalPass={false} multisampling={0}>

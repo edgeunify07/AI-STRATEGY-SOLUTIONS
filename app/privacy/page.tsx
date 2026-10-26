@@ -30,7 +30,7 @@ export default function PrivacyPage() {
         },
         {
           h: "Your rights",
-          p: "You can ask us to access, correct or delete the personal information we hold about you at any time by emailing hello@aistrategysolutions.com. We respond to requests within 30 days.",
+          p: "You can ask us to access, correct or delete the personal information we hold about you at any time by emailing hi@aistrategysolution.com. We respond to requests within 30 days.",
         },
         {
           h: "This is a template",

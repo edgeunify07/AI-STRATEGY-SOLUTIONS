@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { accent } from "./palette";
+import { FrameDriver } from "./frame-driver";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 
 export type WorkflowStep = { label: string; detail: string };
@@ -488,10 +489,12 @@ export default function WorkflowScene({ steps, dark, shape = 0, scrub, onStep }:
     >
       <Canvas
         shadows
+        frameloop="never"
         camera={{ position: [0, 0.3, 7.1], fov: 44 }}
         dpr={[1, 1.7]}
         gl={{ alpha: true, antialias: true }}
       >
+        <FrameDriver />
         <Suspense fallback={null}>
           <Scene
             steps={steps}

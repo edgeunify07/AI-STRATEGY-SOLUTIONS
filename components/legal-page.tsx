@@ -23,8 +23,8 @@ export function LegalPage({
       </div>
       <p className="mt-14 text-sm text-muted-foreground">
         Questions about this page? Email{" "}
-        <a href="mailto:hello@aistrategysolutions.com" className="text-primary hover:underline">
-          hello@aistrategysolutions.com
+        <a href="mailto:hi@aistrategysolution.com" className="text-primary hover:underline">
+          hi@aistrategysolution.com
         </a>
         .
       </p>

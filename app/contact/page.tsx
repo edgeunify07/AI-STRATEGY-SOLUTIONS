@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const DETAILS = [
-  { icon: Mail, label: "Email", value: "hello@aistrategysolutions.com", href: "mailto:hello@aistrategysolutions.com" },
+  { icon: Mail, label: "Email", value: "hi@aistrategysolution.com", href: "mailto:hi@aistrategysolution.com" },
   { icon: Phone, label: "Phone", value: "+1 (555) 123-4567", href: "tel:+15551234567" },
   { icon: MapPin, label: "Location", value: "San Francisco, CA" },
   { icon: Clock, label: "Hours", value: "Mon–Fri, 9am–6pm PST" },

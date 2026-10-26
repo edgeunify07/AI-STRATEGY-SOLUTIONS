@@ -45,7 +45,7 @@ export function ContactForm() {
       }
     } catch {
       setStatus("error");
-      setMessage("Network error. Please email hello@aistrategysolutions.com.");
+      setMessage("Network error. Please email hi@aistrategysolution.com.");
     }
   }
 

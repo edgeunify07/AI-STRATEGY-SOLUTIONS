@@ -69,8 +69,8 @@ export function SiteFooter() {
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
               <li>
-                <a href="mailto:hello@aistrategysolutions.com" className="hover:text-foreground">
-                  hello@aistrategysolutions.com
+                <a href="mailto:hi@aistrategysolution.com" className="hover:text-foreground">
+                  hi@aistrategysolution.com
                 </a>
               </li>
               <li>

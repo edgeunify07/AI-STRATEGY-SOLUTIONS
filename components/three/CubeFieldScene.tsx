@@ -3,9 +3,10 @@
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Environment, Lightformer, MeshTransmissionMaterial, RoundedBox } from "@react-three/drei";
 import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
-import { Suspense, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { etchTexture } from "./chip-textures";
+import { FrameDriver } from "./frame-driver";
 import { accent, accentHot, accentSoft, cyan, violet } from "./palette";
 
 export type StageState = {
@@ -456,6 +457,38 @@ function Rig({ state }: { state: React.RefObject<StageState> }) {
   return null;
 }
 
+/**
+ * The monolith field is static, so its shadow map does not need recomputing every
+ * frame. It is frozen and refreshed only when the live service changes (which
+ * raises a cube) or the theme flips.
+ */
+function StaticShadows({ dark, state }: { dark: boolean; state: React.RefObject<StageState> }) {
+  const gl = useThree((s) => s.gl);
+  const pending = useRef(3);
+  const lastActive = useRef(-1);
+
+  useEffect(() => {
+    gl.shadowMap.autoUpdate = false;
+    pending.current = 3;
+    return () => {
+      gl.shadowMap.autoUpdate = true;
+    };
+  }, [gl, dark]);
+
+  useFrame(() => {
+    if (state.current.active !== lastActive.current) {
+      lastActive.current = state.current.active;
+      pending.current = 12; // cover the cube's rise animation
+    }
+    if (pending.current > 0) {
+      pending.current -= 1;
+      gl.shadowMap.needsUpdate = true;
+    }
+  });
+
+  return null;
+}
+
 function Scene(props: Props) {
   const { dark, state, regions, onHover } = props;
   const { size } = useThree();
@@ -498,6 +531,7 @@ function Scene(props: Props) {
       </group>
 
       <Rig state={state} />
+      <StaticShadows dark={dark} state={state} />
 
       <Environment resolution={256}>
         <Lightformer intensity={dark ? 1.5 : 1.4} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} />
@@ -524,10 +558,12 @@ export default function CubeFieldScene(props: Props) {
   return (
     <Canvas
       shadows
+      frameloop="never"
       camera={{ position: [8, 10, 8], fov: 36 }}
       dpr={[1, 1.5]}
       gl={{ alpha: false, antialias: false, powerPreference: "high-performance" }}
     >
+      <FrameDriver />
       <Suspense fallback={null}>
         <Scene {...props} />
       </Suspense>

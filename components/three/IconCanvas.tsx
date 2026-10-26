@@ -2,6 +2,7 @@
 
 import { Canvas } from "@react-three/fiber";
 import { View } from "@react-three/drei";
+import { FrameDriver } from "./frame-driver";
 
 /**
  * One fixed, transparent canvas shared by every 3D icon on the page. Each icon is a
@@ -13,9 +14,11 @@ export default function IconCanvas() {
     <Canvas
       className="!pointer-events-none !fixed !inset-0"
       style={{ zIndex: 5 }}
+      frameloop="never"
       dpr={[1, 1.5]}
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
     >
+      <FrameDriver alwaysVisible />
       <View.Port />
     </Canvas>
   );
