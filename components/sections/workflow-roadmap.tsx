@@ -11,9 +11,15 @@ const RoadmapScene = dynamic(() => import("@/components/three/RoadmapScene"), { 
 
 export type RoadmapStage = { label: string; body: string; tags: string[] };
 
-const HEADER = 230; // px reserved for the heading
-const STEP = 235; // px between stages along the line
-const FOOTER = 150;
+const HEADER = 200; // px reserved for the heading
+const FOOTER = 115;
+/**
+ * Vertical distance between stages. Wide screens alternate the labels left and
+ * right of the line, so they can sit close together; a narrow screen stacks them
+ * in one column and needs room for the taller, wrapped text.
+ */
+const STEP_WIDE = 158;
+const STEP_NARROW = 250;
 
 /**
  * A neon line that draws itself down the page as you scroll, passing through each
@@ -38,28 +44,29 @@ export function WorkflowRoadmap({
   const [viewport, setViewport] = useState(800);
   const [reached, setReached] = useState(-1);
 
-  const height = HEADER + stages.length * STEP + FOOTER;
   const narrow = width > 0 && width < 760;
+  const step = narrow ? STEP_NARROW : STEP_WIDE;
+  const height = HEADER + stages.length * step + FOOTER;
 
   // stage positions in section pixels; alternate sides on wide screens
   const layout = useMemo(() => {
     const centre = width / 2;
-    const amplitude = narrow ? 0 : Math.min(190, width * 0.16);
+    const amplitude = narrow ? 0 : Math.min(150, width * 0.13);
     const spine = narrow ? 28 : centre;
     return stages.map((_, i) => {
-      const y = HEADER + i * STEP + STEP / 2;
+      const y = HEADER + i * step + step / 2;
       const side = i % 2 === 0 ? -1 : 1;
       return { x: spine + side * amplitude, y, side };
     });
-  }, [stages, width, narrow]);
+  }, [stages, width, narrow, step]);
 
   const anchors = useMemo<[number, number][]>(() => {
     if (!width) return [];
     const spine = narrow ? 28 : width / 2;
     return [
-      [spine, HEADER - 60],
+      [spine, HEADER - 45],
       ...layout.map((p) => [p.x, p.y] as [number, number]),
-      [spine, height - 40],
+      [spine, height - 30],
     ];
   }, [layout, width, narrow, height]);
 
