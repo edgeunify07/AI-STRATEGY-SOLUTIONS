@@ -15,7 +15,7 @@ npm run build && npm start
 
 | Route | Notes |
 | --- | --- |
-| `/` | Cube-field hero with pinned service tour, 3D services bento, neon roadmap, principles, CTA |
+| `/` | Cube-field hero (one screen, normal scroll), 3D services grid, neon roadmap, principles, CTA |
 | `/services` | All six services |
 | `/services/[slug]` | One page per service: own 3D workflow object, capabilities, FAQ, next-service link |
 | `/work` | Case studies |
@@ -80,10 +80,12 @@ background (`BG`) must match `--background`, or the canvas shows as a panel agai
   services: the live one rises, its edges and top light up, and it sends a packet into the core.
   The camera orbits the core as the tour advances and leans toward the live cube. Bloom +
   vignette; phones drop MSAA.
-- `components/sections/gpu-stage.tsx` — pins the hero for the service tour (intro 0.6 vh, then
-  0.55 vh per service), swaps the copy panel, and resolves clicks: a hovered service cube jumps
-  to that service, the core steps the tour forward. Clicks are handled at the DOM level from the
+- `components/sections/hero.tsx` — one viewport tall and in normal flow, so the page scrolls
+  away from it as usual. The lit cube cycles every 3.6s; hovering a service chip or a cube takes
+  it over, and clicking either opens that service. Clicks are handled at the DOM level from the
   hover state the scene reports, because R3F's own click events did not fire reliably here.
+  The section is `calc(100svh - 4rem)` to allow for the fixed header, or it overflows and pushes
+  the chips off screen.
 - `components/three/service-icons.tsx` + `components/three/IconCanvas.tsx` — an animated scene
   per service that shows what the service does: a neural net with signals firing through it (AI
   Development), meshing gears stamping documents on a belt (Process Automation), chat bubbles

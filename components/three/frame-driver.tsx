@@ -15,15 +15,23 @@ import { useEffect } from "react";
  *
  * It also skips frames while the canvas is off screen, so a page with several
  * canvases only pays for the one you are looking at.
+ *
+ * Timing note: under `frameloop="never"` R3F derives its delta from the timestamp
+ * passed here, treating it as *seconds* (`delta = timestamp - clock.elapsedTime`).
+ * GSAP's ticker reports seconds, so it is forwarded unchanged. The clock is also
+ * re-synced after any gap — the first frame, or returning from off screen — so
+ * that gap does not arrive as one enormous delta and jump every animation forward.
  */
 export function FrameDriver({ alwaysVisible = false }: { alwaysVisible?: boolean }) {
   const advance = useThree((state) => state.advance);
+  const clock = useThree((state) => state.clock);
   const gl = useThree((state) => state.gl);
 
   useEffect(() => {
     const canvas = gl.domElement;
     const tracked = canvas.parentElement ?? canvas;
     let onScreen = true;
+    let resync = true;
 
     const observer = alwaysVisible
       ? null
@@ -32,9 +40,17 @@ export function FrameDriver({ alwaysVisible = false }: { alwaysVisible?: boolean
         });
     observer?.observe(tracked);
 
-    // GSAP reports seconds; R3F expects a millisecond timestamp
     const tick = (time: number) => {
-      if (onScreen) advance(time * 1000);
+      if (!onScreen) {
+        resync = true;
+        return;
+      }
+      if (resync) {
+        // pretend one ordinary frame has passed, not the whole gap
+        clock.elapsedTime = time - 1 / 60;
+        resync = false;
+      }
+      advance(time);
     };
     gsap.ticker.add(tick);
 
@@ -42,7 +58,7 @@ export function FrameDriver({ alwaysVisible = false }: { alwaysVisible?: boolean
       gsap.ticker.remove(tick);
       observer?.disconnect();
     };
-  }, [advance, gl, alwaysVisible]);
+  }, [advance, clock, gl, alwaysVisible]);
 
   return null;
 }

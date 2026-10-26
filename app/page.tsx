@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { GpuStage } from "@/components/sections/gpu-stage";
+import { Hero } from "@/components/sections/hero";
 import { ServicesBento } from "@/components/sections/services-bento";
 import { WorkflowRoadmap } from "@/components/sections/workflow-roadmap";
 import { CTA } from "@/components/cta";
@@ -20,7 +20,7 @@ const PRINCIPLES = [
 export default function HomePage() {
   return (
     <>
-      <GpuStage />
+      <Hero />
 
       <section className="border-y border-border py-8">
         <div className="mx-auto max-w-6xl overflow-hidden px-5 sm:px-8 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
