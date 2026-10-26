@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import { SERVICES } from "@/lib/services";
 
 export function SiteFooter() {
@@ -7,11 +8,13 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Link href="/" className="flex items-center gap-2.5">
-              <span className="grid h-7 w-7 place-items-center rounded-md bg-primary">
-                <span className="h-2 w-2 rounded-[2px] bg-primary-foreground" />
-              </span>
-              <span className="text-sm font-semibold">AI Strategy Solutions</span>
+            <Link
+              href="/"
+              data-brand-link
+              aria-label="AI Strategy Solutions — home"
+              className="-m-2 inline-block rounded-md p-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <BrandLogo className="h-8 w-auto" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Agents, automation and voice systems — designed, built and supported end to end.

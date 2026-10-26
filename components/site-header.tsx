@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Magnetic } from "@/components/magnetic";
+import { BrandLogo } from "@/components/brand-logo";
 import { SERVICES } from "@/lib/services";
 import { cn } from "@/lib/utils";
 
@@ -41,11 +42,13 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" className="group flex items-center gap-2.5">
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-primary">
-            <span className="h-2 w-2 rounded-[2px] bg-primary-foreground transition-transform duration-300 group-hover:rotate-45" />
-          </span>
-          <span className="flex flex-col leading-none"><span className="text-[15px] font-semibold tracking-tight">AI STRATEGY</span><span className="eyebrow mt-1 text-[0.58rem] text-muted-foreground">Solutions</span></span>
+        <Link
+          href="/"
+          data-brand-link
+          aria-label="AI Strategy Solutions — home"
+          className="-m-2 rounded-md p-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <BrandLogo intro className="h-[22px] w-auto sm:h-7" />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">

@@ -161,3 +161,87 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------------------------ logo --- */
+
+.brand-logo path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    fill 320ms ease,
+    filter 320ms ease;
+}
+
+.brand-logo [data-part="i-stem"] {
+  transform-origin: bottom;
+}
+
+/* hover / keyboard focus on the wrapping link */
+[data-brand-link]:is(:hover, :focus-visible) .brand-logo [data-part="i-dot"],
+[data-brand-link]:is(:hover, :focus-visible) .brand-logo [data-part="word-dot"] {
+  fill: var(--primary);
+  filter: drop-shadow(0 0 6px var(--primary));
+}
+[data-brand-link]:is(:hover, :focus-visible) .brand-logo [data-part="i-dot"] {
+  transform: translateY(-46%) rotate(-8deg);
+}
+[data-brand-link]:is(:hover, :focus-visible) .brand-logo [data-part="word-dot"] {
+  transform: translateY(-38%);
+  transition-delay: 220ms;
+}
+[data-brand-link]:is(:hover, :focus-visible) .brand-logo [data-part="i-stem"] {
+  transform: scaleY(0.92);
+}
+[data-brand-link]:is(:hover, :focus-visible) .brand-logo [data-part="a-inner"] {
+  transform: translateY(16%);
+}
+[data-brand-link]:is(:hover, :focus-visible) .brand-logo [data-part="s-top"] {
+  transform: translate(7%, -14%) rotate(-4deg);
+}
+[data-brand-link]:is(:hover, :focus-visible) .brand-logo [data-part="s-bottom"] {
+  transform: translate(3%, 3%);
+}
+/* the wordmark ripples left to right */
+[data-brand-link]:is(:hover, :focus-visible) .brand-logo [data-glyph] {
+  transform: translateY(-9%);
+  transition-delay: calc(var(--i) * 18ms);
+}
+
+[data-brand-link]:active .brand-logo {
+  transform: scale(0.97);
+}
+.brand-logo {
+  transition: transform 200ms ease;
+}
+
+/* assemble on first paint; `backwards` (not `both`) so the hover transforms take over afterwards */
+@keyframes logo-rise {
+  from { opacity: 0; transform: translateY(45%); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes logo-drop {
+  0% { opacity: 0; transform: translateY(-160%); }
+  60% { opacity: 1; transform: translateY(12%); }
+  80% { transform: translateY(-6%); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes logo-slide-left {
+  from { opacity: 0; transform: translateX(-30%); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes logo-slide-right {
+  from { opacity: 0; transform: translateX(35%); }
+  to { opacity: 1; transform: none; }
+}
+
+.brand-logo--intro [data-part="a-outer"] { animation: logo-slide-left 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.brand-logo--intro [data-part="a-inner"] { animation: logo-rise 700ms 120ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.brand-logo--intro [data-part="i-stem"] { animation: logo-rise 650ms 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.brand-logo--intro [data-part="s-bottom"] { animation: logo-slide-right 700ms 300ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.brand-logo--intro [data-part="s-top"] { animation: logo-slide-right 700ms 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.brand-logo--intro [data-part="i-dot"] { animation: logo-drop 900ms 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.brand-logo--intro [data-glyph],
+.brand-logo--intro [data-part="word-dot"] {
+  animation: logo-rise 620ms calc(420ms + var(--i) * 28ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
