@@ -100,6 +100,9 @@ export function Hero() {
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background from-32% via-background/60 via-56% to-transparent to-82% md:bg-gradient-to-r md:from-22% md:via-background/40 md:via-42% md:to-60%" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent" />
+      {/* a phone stacks the copy over the field instead of beside it, so the top
+          of the field is dimmed harder to keep the headline readable */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[56%] bg-gradient-to-b from-background via-background/80 to-transparent md:hidden" />
 
       {tip && (
         <div
@@ -145,7 +148,7 @@ export function Hero() {
 
       {/* service chips: hovering one lights its cube, clicking opens the service */}
       <div className="pointer-events-auto absolute inset-x-5 bottom-6 sm:inset-x-8">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:[mask-image:none] [mask-image:linear-gradient(90deg,#000_88%,transparent)]">
           {SERVICES.map((service, i) => (
             <Link
               key={service.slug}

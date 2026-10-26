@@ -28,7 +28,7 @@ export default function AboutPage() {
         <div className="rule-grid pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
           <Eyebrow>About AI Strategy Solution</Eyebrow>
-          <RevealHeading as="h1" className="display mt-5 max-w-3xl text-5xl sm:text-6xl">
+          <RevealHeading as="h1" className="display mt-5 max-w-3xl text-[2.1rem] sm:text-5xl lg:text-6xl">
             Complex Technology. Practical Outcomes.
           </RevealHeading>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -42,7 +42,7 @@ export default function AboutPage() {
       <section className="py-20 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
-            <h2 className="display text-4xl">A Human-Centered Approach.</h2>
+            <h2 className="display text-2xl sm:text-4xl">A Human-Centered Approach.</h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
               Deliberately human-centered: solutions that are technically advanced, intuitive to
               use, ethical in how they handle data, and aligned to the goal you hired us for. Our

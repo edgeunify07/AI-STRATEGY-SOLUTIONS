@@ -336,3 +336,16 @@
   border-color: rgba(255, 255, 255, 0.3);
   background: rgba(255, 255, 255, 0.13);
 }
+
+/* Still version of a card's 3D mark, used where there is no pointer to hover. */
+.tint-still {
+  color: var(--tint);
+  border-color: color-mix(in oklab, var(--tint) 34%, transparent);
+  background:
+    radial-gradient(70% 70% at 50% 30%, color-mix(in oklab, var(--tint) 24%, transparent), transparent 70%),
+    color-mix(in oklab, var(--tint) 10%, transparent);
+  box-shadow:
+    0 0 0 8px color-mix(in oklab, var(--tint) 7%, transparent),
+    0 0 0 16px color-mix(in oklab, var(--tint) 4%, transparent),
+    0 18px 40px -26px color-mix(in oklab, var(--tint) 80%, transparent);
+}

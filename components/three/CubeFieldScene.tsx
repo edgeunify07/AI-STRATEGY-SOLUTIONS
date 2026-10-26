@@ -506,7 +506,7 @@ function Scene(props: Props) {
         position={[4, 14, 6]}
         intensity={dark ? 1.1 : 1.5}
         castShadow
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={narrow ? [512, 512] : [1024, 1024]}
         shadow-camera-left={-10}
         shadow-camera-right={10}
         shadow-camera-top={10}
@@ -533,7 +533,7 @@ function Scene(props: Props) {
       <Rig state={state} />
       <StaticShadows dark={dark} state={state} />
 
-      <Environment resolution={256}>
+      <Environment resolution={narrow ? 128 : 256}>
         <Lightformer intensity={dark ? 1.5 : 1.4} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} />
         <Lightformer intensity={dark ? 2.2 : 1.2} color={violet} position={[-10, 4, 2]} scale={[4, 10, 1]} />
         <Lightformer intensity={dark ? 1.8 : 1} color={AMBER} position={[10, 4, -2]} scale={[4, 10, 1]} />
@@ -560,7 +560,9 @@ export default function CubeFieldScene(props: Props) {
       shadows
       frameloop="never"
       camera={{ position: [8, 10, 8], fov: 36 }}
-      dpr={[1, 1.5]}
+      /* a phone draws this at 1x: the field is dark and soft, and the extra
+         pixels cost more than they show */
+      dpr={[1, typeof window !== "undefined" && window.innerWidth < 760 ? 1 : 1.5]}
       gl={{ alpha: false, antialias: false, powerPreference: "high-performance" }}
     >
       <FrameDriver />

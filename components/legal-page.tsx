@@ -12,7 +12,7 @@ export function LegalPage({
   return (
     <section className="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-24">
       <Badge variant="outline">Last updated {updated}</Badge>
-      <h1 className="display mt-5 text-5xl">{title}</h1>
+      <h1 className="display mt-5 text-[2.1rem] sm:text-5xl">{title}</h1>
       <div className="mt-12 space-y-10">
         {sections.map((s) => (
           <div key={s.h}>

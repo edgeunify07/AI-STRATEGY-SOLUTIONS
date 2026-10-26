@@ -50,7 +50,7 @@ export default function WorkPage() {
         <div className="rule-grid pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
           <Eyebrow>Case Studies</Eyebrow>
-          <RevealHeading as="h1" className="display mt-5 max-w-2xl text-5xl sm:text-6xl">AI Work Measured by Business Outcomes.</RevealHeading>
+          <RevealHeading as="h1" className="display mt-5 max-w-2xl text-[2.1rem] sm:text-5xl lg:text-6xl">AI Work Measured by Business Outcomes.</RevealHeading>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">
             A sample of what we&apos;ve shipped and what it changed. Figures below are illustrative
             placeholders pending client sign-off.

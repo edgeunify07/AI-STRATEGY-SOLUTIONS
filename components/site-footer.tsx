@@ -25,12 +25,12 @@ export function SiteFooter() {
             <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Services
             </p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-1 sm:mt-4 sm:space-y-1.5">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
                   <Link
                     href={`/services/${s.slug}`}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {s.name}
                   </Link>
@@ -43,7 +43,7 @@ export function SiteFooter() {
             <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Company
             </p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-1 sm:mt-4 sm:space-y-1.5">
               {[
                 { href: "/about", label: "About" },
                 { href: "/work", label: "Work" },
@@ -54,7 +54,7 @@ export function SiteFooter() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {l.label}
                   </Link>
@@ -67,14 +67,14 @@ export function SiteFooter() {
             <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Get in touch
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+            <ul className="mt-3 space-y-1 text-sm text-muted-foreground sm:mt-4 sm:space-y-1.5">
               <li>
-                <a href="mailto:hi@aistrategysolution.com" className="hover:text-foreground">
+                <a href="mailto:hi@aistrategysolution.com" className="inline-block py-1 hover:text-foreground">
                   hi@aistrategysolution.com
                 </a>
               </li>
               <li>
-                <a href="tel:+15551234567" className="hover:text-foreground">
+                <a href="tel:+15551234567" className="inline-block py-1 hover:text-foreground">
                   +1 (555) 123-4567
                 </a>
               </li>

@@ -14,12 +14,25 @@ declare global {
 
 export type { Lenis };
 
-/** Inertial scrolling, wired into GSAP's ticker so ScrollTrigger stays in sync. */
+/** Scroll the page to the top, through Lenis when it is running the scroll. */
+function toTop() {
+  if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+  else window.scrollTo(0, 0);
+}
+
+/**
+ * Inertial scrolling, wired into GSAP's ticker so ScrollTrigger stays in sync.
+ *
+ * Only on devices with a wheel: a phone already has momentum scrolling of its
+ * own, and running ours on top of it fights the browser and costs a frame of
+ * work on every touch move.
+ */
 export function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -46,7 +59,7 @@ export function SmoothScroll() {
 
   // jump to top instantly on navigation, then let ScrollTrigger recalculate
   useEffect(() => {
-    window.__lenis?.scrollTo(0, { immediate: true });
+    toTop();
     const id = window.setTimeout(() => ScrollTrigger.refresh(), 120);
     return () => window.clearTimeout(id);
   }, [pathname]);

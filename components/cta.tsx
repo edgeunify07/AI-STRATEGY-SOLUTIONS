@@ -86,7 +86,7 @@ export function CTA({
                   <Mail className="size-5" />
                 </span>
                 <div>
-                  <p className="font-mono text-sm leading-tight">hi@aistrategysolution.com</p>
+                  <p className="break-all font-mono text-[0.8rem] leading-tight sm:text-sm">hi@aistrategysolution.com</p>
                   <p className="mt-1 text-xs leading-relaxed text-white/65 sm:text-sm">
                     Write to us directly. A real reply lands within one business day.
                   </p>

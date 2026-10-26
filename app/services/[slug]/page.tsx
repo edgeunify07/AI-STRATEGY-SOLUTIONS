@@ -63,7 +63,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <Badge variant="outline">Service {String(index + 1).padStart(2, "0")}</Badge>
           </div>
 
-          <RevealHeading as="h1" className="display mt-6 max-w-2xl text-5xl sm:text-6xl">{service.name}</RevealHeading>
+          <RevealHeading as="h1" className="display mt-6 max-w-2xl text-[2.1rem] sm:text-5xl lg:text-6xl">{service.name}</RevealHeading>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             {service.summary}
           </p>
@@ -108,7 +108,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-2">
           <Reveal>
             <Eyebrow>What&apos;s included</Eyebrow>
-            <h2 className="display mt-5 text-4xl">Capabilities</h2>
+            <h2 className="display mt-5 text-2xl sm:text-4xl">Capabilities</h2>
             <ul className="mt-8 space-y-3">
               {service.capabilities.map((c) => (
                 <li
@@ -124,7 +124,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
           <Reveal delay={0.1}>
             <Eyebrow>Questions</Eyebrow>
-            <h2 className="display mt-5 text-4xl">Before you ask</h2>
+            <h2 className="display mt-5 text-2xl sm:text-4xl">Before you ask</h2>
             <Accordion type="single" collapsible className="mt-6">
               {service.faq.map((f) => (
                 <AccordionItem key={f.q} value={f.q}>

@@ -52,7 +52,7 @@ export function WorkflowRoadmap({
   const layout = useMemo(() => {
     const centre = width / 2;
     const amplitude = narrow ? 0 : Math.min(150, width * 0.13);
-    const spine = narrow ? 28 : centre;
+    const spine = narrow ? 36 : centre;
     return stages.map((_, i) => {
       const y = HEADER + i * step + step / 2;
       const side = i % 2 === 0 ? -1 : 1;
@@ -62,7 +62,7 @@ export function WorkflowRoadmap({
 
   const anchors = useMemo<[number, number][]>(() => {
     if (!width) return [];
-    const spine = narrow ? 28 : width / 2;
+    const spine = narrow ? 36 : width / 2;
     return [
       [spine, HEADER - 45],
       ...layout.map((p) => [p.x, p.y] as [number, number]),
@@ -142,7 +142,7 @@ export function WorkflowRoadmap({
         // wide: the label sits on the outside of each bend, clear of the line; narrow: right of the spine
         const outside = p.side > 0;
         const style: React.CSSProperties = narrow
-          ? { top: p.y, left: 56, right: 20, transform: "translateY(-50%)" }
+          ? { top: p.y, left: 64, right: 20, transform: "translateY(-50%)" }
           : outside
             ? { top: p.y, left: p.x + 44, width: 300, transform: "translateY(-50%)" }
             : { top: p.y, right: width - p.x + 44, width: 300, transform: "translateY(-50%)", textAlign: "right" };

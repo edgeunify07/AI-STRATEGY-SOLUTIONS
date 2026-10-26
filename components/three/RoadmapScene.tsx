@@ -152,7 +152,7 @@ function Neon({ dark, state, anchors }: Omit<Props, "width">) {
 
 export default function RoadmapScene({ dark, state, anchors, width }: Props) {
   return (
-    <Canvas frameloop="never" dpr={[1, 1.5]} gl={{ alpha: false, antialias: true }} style={{ width }}>
+    <Canvas frameloop="never" dpr={[1, typeof window !== "undefined" && window.innerWidth < 760 ? 1 : 1.5]} gl={{ alpha: false, antialias: true }} style={{ width }}>
       <color attach="background" args={[BG(dark)]} />
       <FrameDriver />
       <PixelCamera state={state} />

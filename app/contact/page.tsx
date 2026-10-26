@@ -30,7 +30,7 @@ export default function ContactPage() {
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
           <Eyebrow>Talk to an Expert</Eyebrow>
-          <h1 className="display mt-5 text-5xl">Your Process. An Honest Assessment.</h1>
+          <h1 className="display mt-5 text-[2.1rem] sm:text-5xl">Your Process. An Honest Assessment.</h1>
           <p className="mt-5 leading-relaxed text-muted-foreground">
             Send over the workflow you&apos;d most like to hand off. We&apos;ll come back with an
             honest read on whether AI is the right tool for it — usually within one business day.
