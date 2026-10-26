@@ -40,6 +40,12 @@ the wordmark — is its own path, which drives the interaction (`.brand-logo` in
 `variant="mark"` renders the monogram alone. `app/icon.svg` is the favicon: the same mark, with
 its colour switched by `prefers-color-scheme`.
 
+## Palette
+
+Enterprise azure-indigo on slate neutrals: `--primary` is `#1d4ed8` in light and `#5b8cff` in
+dark, over cool greys (`#f8fafc` / `#070a12`) rather than warm beige. `--accent` is a cyan used
+for secondary circuitry.
+
 ## Typography
 
 Follows intrinsicamerica.com: Playfair Display for headings and nav, DM Sans for body, DM Mono for
@@ -56,10 +62,11 @@ recolour their materials and environment to match.
 
 ## 3D
 
-Visual direction follows the Luntra reference: dark monoliths, a glowing glass core, violet and
-rose rim light, neon edges, and a purplish-pink accent. Light mode renders the same scenes in
+Visual direction follows the Luntra reference: dark monoliths, a glowing glass core, indigo and
+cyan rim light, neon edges, and an azure accent. Light mode renders the same scenes in cool
 ceramic tones. Scene colours come from `components/three/palette.ts`, kept in step with the
-`--primary` token in `app/globals.css` (`#e35fe6` dark, `#b026b5` light).
+`--primary` token in `app/globals.css` (`#5b8cff` dark, `#1d4ed8` light). Each scene's canvas
+background (`BG`) must match `--background`, or the canvas shows as a panel against the page.
 
 - `components/three/CubeFieldScene.tsx` — the hero. A bowl-shaped field of etched metal monoliths
   with neon edge strips, and a clear glass core (`MeshTransmissionMaterial`) holding a lit orb

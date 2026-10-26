@@ -22,7 +22,7 @@ type Props = {
 };
 
 const EMBER = accent;
-const BG = (dark: boolean) => (dark ? "#060508" : "#f6f4f1");
+const BG = (dark: boolean) => (dark ? "#070a12" : "#f8fafc");
 const SEGMENTS = 900;
 const RADIAL = 12;
 

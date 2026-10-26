@@ -6,7 +6,7 @@ import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { etchTexture } from "./chip-textures";
-import { accent, accentHot, accentSoft, rose, violet } from "./palette";
+import { accent, accentHot, accentSoft, cyan, violet } from "./palette";
 
 export type StageState = {
   progress: number;
@@ -26,8 +26,8 @@ type Props = {
 
 const EMBER = accent;
 const VIOLET = violet;
-const AMBER = rose;
-const BG = (dark: boolean) => (dark ? "#060508" : "#f6f4f1");
+const AMBER = cyan;
+const BG = (dark: boolean) => (dark ? "#070a12" : "#f8fafc");
 
 const SIZE = 1.7; // monolith footprint
 const PITCH = 1.86; // footprint + gap
@@ -366,7 +366,7 @@ function Core({ dark, state }: { dark: boolean; state: React.RefObject<StageStat
           distortionScale={0.2}
           temporalDistortion={0.05}
           color="#ffffff"
-          attenuationColor="#f6dcf8"
+          attenuationColor="#dce8ff"
           attenuationDistance={6}
           background={new THREE.Color(BG(dark))}
         />
@@ -384,7 +384,7 @@ function Core({ dark, state }: { dark: boolean; state: React.RefObject<StageStat
         <meshStandardMaterial
           color={ember}
           emissive={ember}
-          emissiveIntensity={dark ? 3.2 : 2.2}
+          emissiveIntensity={dark ? 1.9 : 1.6}
           roughness={0.25}
           toneMapped={false}
         />
@@ -393,7 +393,7 @@ function Core({ dark, state }: { dark: boolean; state: React.RefObject<StageStat
         {[0, 1].map((i) => (
           <mesh key={i} position={[Math.cos(i * Math.PI) * 0.58, 0.14 - i * 0.28, Math.sin(i * Math.PI) * 0.58]}>
             <sphereGeometry args={[0.11, 24, 24]} />
-            <meshStandardMaterial color={accentHot} emissive={ember} emissiveIntensity={1.6} toneMapped={false} />
+            <meshStandardMaterial color={accentHot} emissive={ember} emissiveIntensity={1.1} toneMapped={false} />
           </mesh>
         ))}
       </group>
@@ -487,7 +487,7 @@ function Scene(props: Props) {
       <group rotation={[0, 0, 0]}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <planeGeometry args={[60, 60]} />
-          <meshStandardMaterial color={dark ? "#09080c" : "#e4e0da"} metalness={0.6} roughness={0.5} />
+          <meshStandardMaterial color={dark ? "#070b14" : "#e6eaf0"} metalness={0.6} roughness={0.5} />
         </mesh>
         <Monoliths dark={dark} />
         <NeonEdges dark={dark} />
@@ -508,8 +508,8 @@ function Scene(props: Props) {
 
       <EffectComposer enableNormalPass={false} multisampling={narrow ? 0 : 4}>
         <Bloom
-          intensity={dark ? 1.35 : 0.42}
-          luminanceThreshold={dark ? 0.18 : 0.8}
+          intensity={dark ? 0.95 : 0.4}
+          luminanceThreshold={dark ? 0.32 : 0.8}
           luminanceSmoothing={0.35}
           mipmapBlur
           radius={0.75}
