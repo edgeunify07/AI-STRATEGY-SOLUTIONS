@@ -21,9 +21,9 @@ function finish(el: HTMLCanvasElement, repeat = 1) {
 /** Monolith faces: a dark machined surface with faintly etched circuitry. */
 export function etchTexture(dark: boolean) {
   const { el, ctx } = canvas();
-  const base = dark ? "#121218" : "#b9b3ab";
-  const line = dark ? "#23232c" : "#b5afa7";
-  const pad = dark ? "#2c2c37" : "#a59e95";
+  const base = dark ? "#10151f" : "#b7bec9";
+  const line = dark ? "#1d2534" : "#aab2bd";
+  const pad = dark ? "#27324a" : "#9aa3b0";
 
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, SIZE, SIZE);
