@@ -2,6 +2,10 @@ import type { WorkflowStep } from "@/components/three/WorkflowScene";
 
 export type Service = {
   slug: string;
+  /** card accent — kept inside the brand's cool range so the six read as one family */
+  tint: string;
+  /** small label on the card */
+  badge: string;
   name: string;
   short: string;
   summary: string;
@@ -16,6 +20,8 @@ export type Service = {
 export const SERVICES: Service[] = [
   {
     slug: "ai-development",
+    badge: "Custom AI",
+    tint: "#5b8cff",
     name: "AI Development",
     short: "Custom models, built for one job and measured on it.",
     summary:
@@ -55,6 +61,8 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "process-automation",
+    badge: "Automation",
+    tint: "#38bdf8",
     name: "Process Automation",
     short: "Take the repetitive path out of someone's day.",
     summary:
@@ -94,6 +102,8 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "chatbot-development",
+    badge: "Conversational AI",
+    tint: "#6366f1",
     name: "Chatbot Development",
     short: "Assistants that hold context and resolve, not deflect.",
     summary:
@@ -133,6 +143,8 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "voice-agents",
+    badge: "Realtime Voice",
+    tint: "#0ea5e9",
     name: "Voice Agents",
     short: "Phone and in-app voice at human latency.",
     summary:
@@ -172,6 +184,8 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "app-development",
+    badge: "Product Build",
+    tint: "#8b5cf6",
     name: "App Development",
     short: "Products with intelligence in the core flow.",
     summary:
@@ -211,6 +225,8 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "ai-consulting",
+    badge: "Advisory",
+    tint: "#2dd4bf",
     name: "AI Consulting",
     short: "Where AI pays off for you — and where it doesn't.",
     summary:
