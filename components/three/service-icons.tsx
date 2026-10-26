@@ -7,14 +7,24 @@ import * as THREE from "three";
 import type { Service } from "@/lib/services";
 import { accent, accentHot, accentSoft, violet } from "./palette";
 
-type IconProps = { dark: boolean };
+/** shared between the DOM card and its 3D scene: hover drives the scene */
+export type IconSignal = { hover: boolean };
+
+type IconProps = { dark: boolean; signal: React.RefObject<IconSignal> };
 
 /**
- * Scenes animate on their own loop rather than reacting to hover, so nothing jumps
- * when the pointer crosses a card. Kept as a ref-shaped constant so the per-scene
- * maths below reads the same as before, with the hover term always zero.
+ * Scenes hold a still pose until the card is hovered or focused, then play; they
+ * ease back to a stop on leave rather than cutting. `energy` is that eased 0..1.
  */
-const IDLE: React.RefObject<number> = { current: 0 };
+function useEnergy(signal: React.RefObject<IconSignal>) {
+  const energy = useRef(0);
+  useFrame((_, delta) => {
+    const target = signal.current.hover ? 1 : 0;
+    energy.current += (target - energy.current) * Math.min(1, delta * 6);
+    if (energy.current < 0.002) energy.current = 0;
+  });
+  return energy;
+}
 
 /* ------------------------------------------------------------ shared --- */
 
@@ -38,11 +48,15 @@ function glowTexture() {
 let sharedGlow: THREE.CanvasTexture | null = null;
 const glowMap = () => (sharedGlow ??= glowTexture());
 
-/** Scene clock. */
-function usePace(energy: React.RefObject<number>, boost = 1.2) {
-  const time = useRef(0);
+/**
+ * Scene clock. It only runs while the card is hovered, so each scene sits on a
+ * still frame at rest. `rest` picks which frame that is — the pose where the
+ * scene looks composed rather than mid-build.
+ */
+function usePace(energy: React.RefObject<number>, rest = 0) {
+  const time = useRef(rest);
   useFrame((_, delta) => {
-    time.current += delta * (1 + energy.current * boost);
+    time.current += delta * energy.current * 1.15;
   });
   return time;
 }
@@ -67,10 +81,12 @@ function Glow({
   position?: [number, number, number];
 }) {
   const sprite = useRef<THREE.Sprite>(null);
-  useFrame(({ clock }) => {
+  const pulse = useRef(0);
+  useFrame((_, delta) => {
     if (!sprite.current) return;
+    pulse.current += delta * energy.current * 2;
     const m = sprite.current.material as THREE.SpriteMaterial;
-    m.opacity = (dark ? 1 : 0.7) * (base + energy.current * 0.3 + Math.sin(clock.getElapsedTime() * 2) * 0.04);
+    m.opacity = (dark ? 1 : 0.7) * (base + energy.current * 0.3 + Math.sin(pulse.current) * 0.04 * energy.current);
     sprite.current.scale.setScalar(scale * (1 + energy.current * 0.15));
   });
   return (
@@ -95,9 +111,9 @@ function Lit({ dark, opacity = 1 }: { dark: boolean; opacity?: number }) {
 
 /* ---------------------------------------- 1. AI Development: neural net --- */
 
-function NeuralNet({ dark }: IconProps) {
-  const energy = IDLE;
-  const time = usePace(energy, 1.5);
+function NeuralNet({ dark, signal }: IconProps) {
+  const energy = useEnergy(signal);
+  const time = usePace(energy);
   const group = useRef<THREE.Group>(null);
   const nodeMats = useRef<THREE.MeshStandardMaterial[]>([]);
   const flashes = useRef<number[]>([]);
@@ -136,10 +152,10 @@ function NeuralNet({ dark }: IconProps) {
   useMemo(() => pulses.current.forEach(reroute), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useFrame((_, delta) => {
-    const pace = 1 + energy.current * 1.5;
+    const paced = delta * energy.current * 1.15;
     pulses.current.forEach((p, k) => {
       const before = p.t;
-      p.t += delta * p.speed * pace;
+      p.t += paced * p.speed;
       const leg = p.t < 0.5 ? 0 : 1;
       const local = (p.t % 0.5) / 0.5;
       const from = layers[leg][p.route[leg]];
@@ -154,7 +170,7 @@ function NeuralNet({ dark }: IconProps) {
       }
     });
     nodeMats.current.forEach((m, i) => {
-      flashes.current[i] = Math.max(0, (flashes.current[i] ?? 0) - delta * 2.2);
+      flashes.current[i] = Math.max(0, (flashes.current[i] ?? 0) - paced * 2.2);
       m.emissiveIntensity = 0.25 + flashes.current[i] * 2.4;
     });
     if (group.current) {
@@ -235,9 +251,9 @@ function gearGeometry(teeth: number, outer: number, inner: number, depth: number
   return geometry;
 }
 
-function Gears({ dark }: IconProps) {
-  const energy = IDLE;
-  const time = usePace(energy, 1.6);
+function Gears({ dark, signal }: IconProps) {
+  const energy = useEnergy(signal);
+  const time = usePace(energy, 1.2); // gears mid-turn, documents spread along the belt
   const big = useRef<THREE.Mesh>(null);
   const small = useRef<THREE.Mesh>(null);
   const docs = useRef<THREE.Group[]>([]);
@@ -365,9 +381,9 @@ function bubbleGeometry(width: number, height: number, tailRight: boolean) {
   return geometry;
 }
 
-function ChatBubbles({ dark }: IconProps) {
-  const energy = IDLE;
-  const time = usePace(energy, 1.4);
+function ChatBubbles({ dark, signal }: IconProps) {
+  const energy = useEnergy(signal);
+  const time = usePace(energy, 3.9); // both bubbles out, reply filled in
   const user = useRef<THREE.Group>(null);
   const bot = useRef<THREE.Group>(null);
   const dots = useRef<THREE.Mesh[]>([]);
@@ -459,9 +475,9 @@ function ChatBubbles({ dark }: IconProps) {
 
 /* ------------------------------------- 4. Voice Agents: mic + waves --- */
 
-function Microphone({ dark }: IconProps) {
-  const energy = IDLE;
-  const time = usePace(energy, 1.4);
+function Microphone({ dark, signal }: IconProps) {
+  const energy = useEnergy(signal);
+  const time = usePace(energy, 0.8); // waves part-way out
   const waves = useRef<THREE.Mesh[]>([]);
   const head = useRef<THREE.MeshStandardMaterial>(null);
   const group = useRef<THREE.Group>(null);
@@ -536,9 +552,9 @@ function Microphone({ dark }: IconProps) {
 
 /* -------------------------------------- 5. App Development: phone UI --- */
 
-function Phone({ dark }: IconProps) {
-  const energy = IDLE;
-  const time = usePace(energy, 1.3);
+function Phone({ dark, signal }: IconProps) {
+  const energy = useEnergy(signal);
+  const time = usePace(energy, 0.9); // feed settled mid-scroll
   const cards = useRef<THREE.Group[]>([]);
   const floater = useRef<THREE.Group>(null);
   const group = useRef<THREE.Group>(null);
@@ -643,9 +659,9 @@ function Phone({ dark }: IconProps) {
 
 /* ------------------------------------ 6. AI Consulting: growth chart --- */
 
-function GrowthChart({ dark }: IconProps) {
-  const energy = IDLE;
-  const time = usePace(energy, 1.2);
+function GrowthChart({ dark, signal }: IconProps) {
+  const energy = useEnergy(signal);
+  const time = usePace(energy, 4.2); // bars grown, trend line drawn
   const bars = useRef<THREE.Mesh[]>([]);
   const caps = useRef<THREE.Mesh[]>([]);
   const arrow = useRef<THREE.Mesh>(null);
@@ -751,11 +767,13 @@ const SCENES: Record<Service["icon"], (props: IconProps) => React.JSX.Element> =
 export function ServiceIcon3D({
   icon,
   dark,
+  signal,
   className,
   distance = 5,
 }: {
   icon: Service["icon"];
   dark: boolean;
+  signal: React.RefObject<IconSignal>;
   className?: string;
   /** camera distance: larger stages can stand further back */
   distance?: number;
@@ -773,7 +791,7 @@ export function ServiceIcon3D({
         <Lightformer intensity={1.4} color={violet(dark)} position={[-5, 1, 2]} scale={[3, 5, 1]} />
         <Lightformer intensity={1.4} color={accent(dark)} position={[5, 0, 2]} scale={[3, 5, 1]} />
       </Environment>
-      <Scene dark={dark} />
+      <Scene dark={dark} signal={signal} />
     </View>
   );
 }

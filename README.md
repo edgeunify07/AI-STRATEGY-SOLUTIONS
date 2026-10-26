@@ -91,9 +91,10 @@ background (`BG`) must match `--background`, or the canvas shows as a panel agai
   phone with a scrolling feed and a component lifting off the screen (App Development), and a bar
   chart with a trend line drawing over it (AI Consulting). All drawn through drei `View`s into
   one fixed, transparent canvas mounted in the layout: six scenes, one WebGL context. Hovering a
-  scene runs on its own loop and deliberately does not react to hover, so nothing shifts under
-  the pointer — only the card's border, glow and arrow respond. Used by `ServiceCard` on the home
-  grid and `/services`.
+  scene holds a still pose and plays only while its card is hovered or keyboard-focused, easing
+  back to a stop on leave. Each scene's resting frame is chosen so it reads as a composed still
+  (bars grown, both chat bubbles out) rather than mid-build. Used by `ServiceCard` on the home
+  grid and `/services`. Note this leaves the scenes static on touch devices, which have no hover.
 - `components/three/RoadmapScene.tsx` + `components/sections/workflow-roadmap.tsx` — the neon
   workflow line. An orthographic camera works in section pixels, so the 3D tube and the DOM stage
   labels share one grid; the tube's draw range follows scroll and a hot tip leads it.
