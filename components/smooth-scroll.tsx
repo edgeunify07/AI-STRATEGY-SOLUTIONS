@@ -64,5 +64,61 @@ export function SmoothScroll() {
     return () => window.clearTimeout(id);
   }, [pathname]);
 
+  // In-page anchor links (#start-pentest, #pentest-features, …): Next's <Link>
+  // intercepts the click, calls preventDefault() and only rewrites the URL hash —
+  // without Lenis handling it, the page never moves. So we listen in the CAPTURE
+  // phase (before React/Next handlers run), stop the router from swallowing the
+  // click, and drive the scroll through Lenis ourselves.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      const anchor = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="/#"], a[href^="#"]');
+      if (!anchor) return;
+
+      const href = anchor.getAttribute("href") ?? "";
+      const hashIndex = href.indexOf("#");
+      if (hashIndex === -1) return;
+      const id = href.slice(hashIndex + 1);
+      if (!id) return;
+
+      // cross-page hashes (/services#x) belong to the router — only handle same-page ones
+      const path = href.slice(0, hashIndex);
+      if (path && path !== "/" && path !== pathname) return;
+
+      const target = document.getElementById(id);
+      if (!target) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      if (window.__lenis) {
+        window.__lenis.scrollTo(target, { offset: -72, duration: 1.2 });
+      } else {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      window.history.replaceState(null, "", `#${id}`);
+    };
+
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [pathname]);
+
+  // Landing directly on /#section: the browser (and the "jump to top on
+  // navigation" effect above) leave you at the top. Scroll to the hash once
+  // the page has painted, so shared/bookmarked anchor links actually land.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    const raf = window.requestAnimationFrame(() => {
+      if (window.__lenis) window.__lenis.scrollTo(target, { offset: -72, immediate: true });
+      else target.scrollIntoView({ block: "start" });
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [pathname]);
+
   return null;
 }

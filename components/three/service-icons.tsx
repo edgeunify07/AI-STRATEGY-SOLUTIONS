@@ -754,6 +754,126 @@ function GrowthChart({ dark, signal }: IconProps) {
   );
 }
 
+/* --------------------------------- 7. Security Testing: radar sweep --- */
+
+function RadarSweep({ dark, signal }: IconProps) {
+  const energy = useEnergy(signal);
+  const time = usePace(energy, 0.6); // sweep mid-rotation, first contacts lit
+  const sweep = useRef<THREE.Group>(null);
+  const blips = useRef<THREE.Mesh[]>([]);
+  const rings = useRef<THREE.Mesh[]>([]);
+  const group = useRef<THREE.Group>(null);
+
+  // contacts scattered across the scope — they flare as the beam passes them
+  const contacts = useMemo(
+    () => [
+      new THREE.Vector3(0.62, 0.42, 0),
+      new THREE.Vector3(-0.78, 0.3, 0),
+      new THREE.Vector3(0.18, -0.72, 0),
+      new THREE.Vector3(-0.38, -0.55, 0),
+      new THREE.Vector3(0.88, -0.28, 0),
+    ],
+    [],
+  );
+
+  useFrame(() => {
+    const t = time.current;
+    const angle = t * 1.6;
+    if (sweep.current) sweep.current.rotation.z = -angle;
+    contacts.forEach((c, i) => {
+      const blip = blips.current[i];
+      if (!blip) return;
+      const bearing = Math.atan2(c.y, c.x);
+      let passed = (angle - bearing) % (Math.PI * 2);
+      if (passed < 0) passed += Math.PI * 2;
+      const heat = Math.max(0, 1 - passed / 1.6);
+      const m = blip.material as THREE.MeshBasicMaterial;
+      m.opacity = 0.25 + heat * 0.75;
+      blip.scale.setScalar(0.8 + heat * 0.9);
+    });
+    rings.current.forEach((ring, i) => {
+      if (!ring) return;
+      const u = ((t * 0.35 + i / 3) % 1 + 1) % 1;
+      ring.scale.setScalar(0.35 + u * 2.1);
+      (ring.material as THREE.MeshBasicMaterial).opacity = (1 - u) * 0.35;
+    });
+    if (group.current) group.current.rotation.y = Math.sin(t * 0.4) * 0.3;
+  });
+
+  return (
+    <group ref={group} rotation={[0.5, 0, 0]}>
+      {/* scope rings */}
+      {[0.42, 0.74, 1.06].map((r, i) => (
+        <mesh key={i}>
+          <torusGeometry args={[r, 0.012, 8, 72]} />
+          <meshBasicMaterial color={accentSoft(dark)} transparent opacity={0.5} toneMapped={false} />
+        </mesh>
+      ))}
+      {/* crosshair */}
+      {[-0.7, 0.7].map((v, i) => (
+        <mesh key={`h${i}`} position={[0, v, 0]}>
+          <planeGeometry args={[0.05, 0.02]} />
+          <meshBasicMaterial color={accentSoft(dark)} transparent opacity={0.5} toneMapped={false} />
+        </mesh>
+      ))}
+      {[-0.7, 0.7].map((v, i) => (
+        <mesh key={`v${i}`} position={[v, 0, 0]}>
+          <planeGeometry args={[0.02, 0.05]} />
+          <meshBasicMaterial color={accentSoft(dark)} transparent opacity={0.5} toneMapped={false} />
+        </mesh>
+      ))}
+      {/* expanding ping rings */}
+      {[0, 1, 2].map((i) => (
+        <mesh
+          key={i}
+          ref={(m) => {
+            if (m) rings.current[i] = m;
+          }}
+        >
+          <torusGeometry args={[0.5, 0.014, 8, 64]} />
+          <meshBasicMaterial color={accent(dark)} transparent opacity={0.2} toneMapped={false} depthWrite={false} />
+        </mesh>
+      ))}
+      {/* sweep beam */}
+      <group ref={sweep}>
+        <mesh position={[0.55, 0, 0.001]}>
+          <planeGeometry args={[1.1, 0.05]} />
+          <meshBasicMaterial color={accent(dark)} transparent opacity={0.85} toneMapped={false} depthWrite={false} />
+        </mesh>
+        <mesh position={[0.55, -0.09, 0.001]} rotation={[0, 0, 0.16]}>
+          <planeGeometry args={[1.1, 0.13]} />
+          <meshBasicMaterial color={accent(dark)} transparent opacity={0.16} toneMapped={false} depthWrite={false} />
+        </mesh>
+      </group>
+      {/* contacts */}
+      {contacts.map((c, i) => (
+        <mesh
+          key={i}
+          ref={(m) => {
+            if (m) blips.current[i] = m;
+          }}
+          position={c}
+        >
+          <sphereGeometry args={[0.05, 16, 16]} />
+          <meshBasicMaterial color={accentHot} transparent opacity={0.4} toneMapped={false} />
+        </mesh>
+      ))}
+      {/* hub */}
+      <mesh position={[0, 0, 0.01]}>
+        <sphereGeometry args={[0.07, 20, 20]} />
+        <meshStandardMaterial
+          color={dark ? "#4a4858" : "#36353f"}
+          emissive={accent(dark)}
+          emissiveIntensity={0.6}
+          metalness={0.7}
+          roughness={0.3}
+        />
+      </mesh>
+      <Glow dark={dark} energy={energy} scale={2.6} base={0.3} position={[0, 0, -0.3]} />
+    </group>
+  );
+}
+
 const SCENES: Record<Service["icon"], (props: IconProps) => React.JSX.Element> = {
   brain: NeuralNet,
   workflow: Gears,
@@ -761,6 +881,7 @@ const SCENES: Record<Service["icon"], (props: IconProps) => React.JSX.Element> =
   voice: Microphone,
   app: Phone,
   compass: GrowthChart,
+  shield: RadarSweep,
 };
 
 /** DOM-side placeholder: the shared canvas draws the service scene inside this element's box. */

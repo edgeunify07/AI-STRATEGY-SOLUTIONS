@@ -11,15 +11,61 @@ export type Service = {
   /** the card's paragraph: a complete sentence that stands on its own */
   pitch: string;
   summary: string;
-  icon: "brain" | "workflow" | "bot" | "voice" | "app" | "compass";
+  icon: "brain" | "workflow" | "bot" | "voice" | "app" | "compass" | "shield";
   shape: 0 | 1 | 2;
   capabilities: string[];
   workflow: WorkflowStep[];
   outcomes: { metric: string; label: string }[];
   faq: { q: string; a: string }[];
+  /** renders the card/page with a spotlight treatment (pentest) */
+  featured?: boolean;
 };
 
 export const SERVICES: Service[] = [
+  {
+    slug: "security-testing",
+    badge: "Free AI Pentesting",
+    tint: "#5b8cff",
+    name: "Security Testing",
+    short: "Hacker-grade AI pentests — first one free, proof verified.",
+    pitch:
+      "Autonomous attackers test your web apps, APIs, cloud and networks the way a stranger would — then every finding is re-run and proven before it reaches your report.",
+    summary:
+      "Our AI pentesting agents attack the systems you own — web, API and cloud surfaces from outside; perimeter, internal networks, Active Directory and OT from inside; and the same coverage fully offline on your own servers. Your first assessment is free: scope a target, confirm authorisation, and get a verified report with replayable proof and fix guidance.",
+    icon: "shield",
+    shape: 1,
+    featured: true,
+    capabilities: [
+      "Web, API & cloud penetration testing",
+      "Internal & external network testing",
+      "Active Directory attack-path analysis",
+      "OT / ICS testing — read-only by rule",
+      "Air-gapped deployment on your servers",
+      "Verified reports with replayable proof",
+    ],
+    workflow: [
+      { label: "Scope", detail: "You authorise the target" },
+      { label: "Map", detail: "Attack surface, black-box" },
+      { label: "Attack", detail: "Exploits, chained" },
+      { label: "Verify", detail: "Proof re-run independently" },
+      { label: "Report", detail: "Evidence + fixes" },
+    ],
+    outcomes: [
+      { metric: "Free", label: "First pentest, no card" },
+      { metric: "Minutes", label: "To first critical finding" },
+      { metric: "Re-verified", label: "Every finding, always" },
+    ],
+    faq: [
+      {
+        q: "Is the first pentest really free?",
+        a: "Yes. You scope a target you are authorised to test, we run the assessment, and you get the verified report — no card, no pricing page, no obligation to continue.",
+      },
+      {
+        q: "How is this different from a vulnerability scanner?",
+        a: "A scanner reports what might be vulnerable. Our agents attempt the exploit, chain weaknesses into a worked attack path, and record evidence — then each finding is re-run independently before it reaches your report.",
+      },
+    ],
+  },
   {
     slug: "ai-development",
     badge: "Custom AI",

@@ -66,11 +66,12 @@ export default function AboutPage() {
             </div>
           </Reveal>
 
-          <Reveal stagger={0.08} className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
-            {PILLARS.map((p) => (
-              <div key={p.t} className="bg-card p-7 transition-colors duration-300 hover:bg-muted">
-                <h3 className="text-base font-semibold">{p.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.d}</p>
+          <Reveal stagger={0.08} className="grid gap-4 sm:grid-cols-2">
+            {PILLARS.map((p, i) => (
+              <div key={p.t} className={`bold-card group relative overflow-hidden rounded-3xl p-7 transition-[box-shadow] duration-500 ${i % 3 === 0 ? "bold-blue" : i % 3 === 1 ? "bold-violet" : "bold-teal"}`}>
+                <span className="glass-shine" aria-hidden />
+                <h3 className="bold-title relative text-base font-semibold">{p.t}</h3>
+                <p className="bold-sub relative mt-2 text-sm leading-relaxed">{p.d}</p>
               </div>
             ))}
           </Reveal>

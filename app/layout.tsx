@@ -25,15 +25,15 @@ const mono = DM_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://aistrategysolution.com"),
   title: {
-    default: "AI Strategy Solution — AI agents, automation and voice",
+    default: "AI Strategy Solution — Free AI Penetration Testing, Agents & Automation",
     template: "%s · AI Strategy Solution",
   },
   description:
-    "We design, build and run intelligent chatbots, voice agents and process automation — wired into real systems and measured against real numbers.",
+    "Start with a free AI penetration test of your web apps, APIs, cloud and networks — externally, internally or fully offline. Plus chatbots, voice agents and process automation, designed, built and run end to end.",
   openGraph: {
-    title: "AI Strategy Solution",
+    title: "AI Strategy Solution — Free AI Penetration Testing",
     description:
-      "Agents, automation and voice systems — designed, built and supported end to end.",
+      "Hacker-grade AI pentests, free to scope. Plus agents, automation and voice systems — designed, built and supported end to end.",
     type: "website",
   },
 };
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SmoothScroll />
           <ScrollProgress />
           <SiteHeader />
-          <main className="pt-16">{children}</main>
+          <main>{children}</main>
           <SiteFooter />
           <IconCanvasMount />
         </ThemeProvider>

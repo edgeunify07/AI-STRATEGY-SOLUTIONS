@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Hero } from "@/components/sections/hero";
+import { PentestHero } from "@/components/sections/pentest-hero";
+import { PentestFeatures } from "@/components/sections/pentest-features";
+import { PentestPipeline } from "@/components/sections/pentest-pipeline";
+import { PentestRequirements } from "@/components/sections/pentest-requirements";
+import { PentestTrust, PentestAudiences, PentestArticles } from "@/components/sections/pentest-trust";
+import { PentestStart } from "@/components/sections/pentest-start";
+import { PentestFaq } from "@/components/sections/pentest-faq";
 import { ServicesBento } from "@/components/sections/services-bento";
-import { WorkflowRoadmap } from "@/components/sections/workflow-roadmap";
 import { CTA } from "@/components/cta";
 import { Reveal, RevealHeading } from "@/components/reveal";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -20,8 +25,22 @@ const PRINCIPLES = [
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      {/* First screen: free AI pentesting */}
+      <PentestHero />
 
+      {/* Capability story: what the free test covers, how it runs, what it needs, how safe it is */}
+      <PentestFeatures />
+      <PentestPipeline />
+      <PentestRequirements />
+      <PentestTrust />
+      <PentestAudiences />
+      <PentestArticles />
+
+      {/* Start free: scope form with authorisation gate */}
+      <PentestStart />
+      <PentestFaq />
+
+      {/* Existing site, intact */}
       <section className="border-y border-border py-8">
         <div className="mx-auto max-w-6xl overflow-hidden px-5 sm:px-8 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
           <div className="animate-marquee flex w-max gap-14 hover:[animation-play-state:paused]">
@@ -35,39 +54,6 @@ export default function HomePage() {
       </section>
 
       <ServicesBento />
-
-      <WorkflowRoadmap
-        eyebrow="How It Works"
-        title="One Pipeline. Every Stage Accountable."
-        description="Nearly every system we deploy follows this path. Scroll to send a request through it."
-        stages={[
-          {
-            label: "Ingest",
-            body: "Requests arrive from email, phone, chat, documents, and your CRM—normalized into one format the system can reason over.",
-            tags: ["Email", "Voice", "Chat", "Documents", "CRM"],
-          },
-          {
-            label: "Ground",
-            body: "Relevant policy, history, and records are retrieved so every answer is anchored to your information, not the model's guesses.",
-            tags: ["Retrieval", "Policies", "History"],
-          },
-          {
-            label: "Decide",
-            body: "The agent chooses the next action: answer, look something up, or call one of your systems through a controlled tool.",
-            tags: ["Agent", "Tools", "Routing"],
-          },
-          {
-            label: "Check",
-            body: "Guardrails validate the decision against your rules. Low-confidence cases are routed to a person instead of guessed.",
-            tags: ["Guardrails", "Evaluation", "Human review"],
-          },
-          {
-            label: "Act",
-            body: "The work is completed in your systems and logged end to end—so every outcome is measurable and auditable.",
-            tags: ["APIs", "ERP", "Audit log"],
-          },
-        ]}
-      />
 
       <section className="border-t border-border py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -83,17 +69,18 @@ export default function HomePage() {
               </Button>
             </Reveal>
 
-            <Reveal stagger={0.08} className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
+            <Reveal stagger={0.08} className="grid gap-4 sm:grid-cols-2">
               {PRINCIPLES.map((p, i) => (
                 <div
                   key={p.t}
-                  className="group bg-card p-7 transition-colors duration-300 hover:bg-muted"
+                  className={`bold-card group relative overflow-hidden rounded-3xl p-7 transition-[box-shadow] duration-500 ${i % 3 === 0 ? "bold-blue" : i % 3 === 1 ? "bold-violet" : "bold-teal"}`}
                 >
-                  <span className="inline-block text-xs font-medium text-primary transition-transform duration-300 group-hover:-translate-y-0.5">
+                  <span className="glass-shine" aria-hidden />
+                  <span className="relative inline-block text-xs font-medium text-white/70 transition-transform duration-300 group-hover:-translate-y-0.5">
                     0{i + 1}
                   </span>
-                  <h3 className="mt-3 text-base font-semibold">{p.t}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.d}</p>
+                  <h3 className="bold-title relative mt-3 text-base font-semibold">{p.t}</h3>
+                  <p className="bold-sub relative mt-2 text-sm leading-relaxed">{p.d}</p>
                 </div>
               ))}
             </Reveal>
@@ -101,7 +88,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CTA />
+      <CTA
+        eyebrow="Free pentest, then we talk"
+        title="Scope Your First Test. No Card Required."
+        body="Send us a target you own. We'll run the free assessment, show you verified proof of what we found, and talk next steps like adults — no pricing page, no pressure."
+      />
     </>
   );
 }

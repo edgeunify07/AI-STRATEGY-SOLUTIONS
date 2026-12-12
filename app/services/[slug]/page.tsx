@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { Workflow3D } from "@/components/sections/workflow";
+import { ProcessStrip } from "@/components/sections/process-strip";
 import { ServiceIcon } from "@/components/service-icon";
 import { CTA } from "@/components/cta";
 import { Reveal, RevealHeading } from "@/components/reveal";
@@ -69,38 +69,54 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <Link href="/contact">
-                Discuss this project <ArrowRight />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link href="/work">See related work</Link>
-            </Button>
+            {service.featured ? (
+              <>
+                <Button asChild size="lg">
+                  <Link href="/#start-pentest">
+                    Start my free pentest <ArrowRight />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/articles">Read the research</Link>
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button asChild size="lg">
+                  <Link href="/contact">
+                    Discuss this project <ArrowRight />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/work">See related work</Link>
+                </Button>
+              </>
+            )}
           </div>
 
-          <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
-            {service.outcomes.map((o) => (
+          <dl className="mt-14 grid gap-4 sm:grid-cols-3">
+            {service.outcomes.map((o, i) => (
               <div
                 key={o.label}
-                className="group bg-card px-6 py-6 transition-colors duration-300 hover:bg-muted"
+                className={`bold-card group relative overflow-hidden rounded-3xl px-6 py-6 transition-[box-shadow] duration-500 ${i % 3 === 0 ? "bold-blue" : i % 3 === 1 ? "bold-violet" : "bold-teal"}`}
               >
-                <dt className="text-2xl font-semibold tracking-tight text-primary transition-transform duration-300 group-hover:-translate-y-0.5">
+                <span className="glass-shine" aria-hidden />
+                <dt className="bold-title relative text-2xl font-semibold tracking-tight transition-transform duration-300 group-hover:-translate-y-0.5">
                   {o.metric}
                 </dt>
-                <dd className="mt-1 text-sm text-muted-foreground">{o.label}</dd>
+                <dd className="bold-sub relative mt-1 text-sm">{o.label}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <Workflow3D
+      <ProcessStrip
         eyebrow="The process"
-        title={`One Process. Every Stage Visible.`}
-        description="Every stage below is something you can see and sign off on. Drag the model to look around it."
+        title="One Process. Every Stage Visible."
+        description="Every stage below is something you can see and sign off on — watch the run move through it."
         steps={service.workflow}
-        shape={service.shape}
+        tint={service.tint}
         className="border-t-0"
       />
 

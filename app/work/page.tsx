@@ -14,6 +14,30 @@ export const metadata: Metadata = {
 
 const CASES = [
   {
+    tag: "AI pentesting · web & API",
+    service: "security-testing",
+    featured: true,
+    title: "A broken-access flaw in production, found free",
+    result: "Critical path proven in minutes",
+    body: "An unauthenticated order-record flaw — the kind scanners flag as 'possible' — was exploited end to end, chained, and independently re-verified before it reached the report. First assessment: free.",
+  },
+  {
+    tag: "AI pentesting · network & AD",
+    service: "security-testing",
+    featured: true,
+    title: "From perimeter foothold to domain admin",
+    result: "Full attack path, demonstrated",
+    body: "External perimeter testing chained into internal network and Active Directory paths, landing on domain-admin-equivalent access — with replay steps for every hop so the fix could be targeted, not guessed.",
+  },
+  {
+    tag: "AI pentesting · air-gapped",
+    service: "security-testing",
+    featured: true,
+    title: "Offline assessment, zero data leaving site",
+    result: "Same coverage, no connection",
+    body: "Web, API and network testing run entirely on the client's own servers with a local model — critical infrastructure assessed with nothing phoning home.",
+  },
+  {
     tag: "Voice agent",
     service: "voice-agents",
     title: "Inbound scheduling for a clinic network",
@@ -61,15 +85,25 @@ export default function WorkPage() {
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal stagger={0.08} className="grid gap-5 sm:grid-cols-2">
-            {CASES.map((c) => (
-              <Card key={c.title} className="group flex h-full flex-col p-7 transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-[0_24px_60px_-40px_var(--primary)]">
-                <Badge variant="outline">{c.tag}</Badge>
-                <h2 className="mt-5 text-xl font-semibold tracking-tight">{c.title}</h2>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{c.body}</p>
-                <p className="mt-6 text-2xl font-semibold text-primary transition-transform duration-500 group-hover:-translate-y-0.5">{c.result}</p>
+            {CASES.map((c, i) => (
+              <Card key={c.title} className={`bold-card group relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 ${"featured" in c && c.featured ? "bold-blue" : i % 3 === 1 ? "bold-violet" : i % 3 === 2 ? "bold-teal" : "bold-blue"}`}>
+                <span className="glass-shine" aria-hidden />
+                <div className="relative flex items-center justify-between gap-3">
+                  <Badge variant="outline" className="border-white/35 bg-white/15 text-white backdrop-blur-sm">{c.tag}</Badge>
+                  {"featured" in c && c.featured && (
+                    <span className="rounded-full bg-white px-2.5 py-1 font-mono text-[0.55rem] font-semibold uppercase tracking-wider text-[#04122e]">
+                      Free first test
+                    </span>
+                  )}
+                </div>
+                <h2 className="bold-title relative mt-5 text-xl font-semibold tracking-tight">{c.title}</h2>
+                <p className="bold-sub relative mt-3 flex-1 text-sm leading-relaxed">{c.body}</p>
+                <div className="bold-panel relative mt-6 rounded-2xl p-4">
+                  <p className="bold-panel-title text-2xl font-semibold tracking-tight">{c.result}</p>
+                </div>
                 <Link
                   href={`/services/${c.service}`}
-                  className="group mt-5 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  className="bold-link group relative mt-5 inline-flex items-center gap-1.5 text-sm transition-colors"
                 >
                   Related service
                   <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

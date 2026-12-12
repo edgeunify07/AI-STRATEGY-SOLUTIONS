@@ -4,10 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { Magnetic } from "@/components/magnetic";
 import { useIsDark } from "@/components/use-is-dark";
 import { SERVICES } from "@/lib/services";
 import type { StageState } from "@/components/three/CubeFieldScene";
@@ -22,8 +18,11 @@ const CYCLE_MS = 3600;
  * Landing section: one viewport tall and in normal flow, so the page scrolls away
  * from it as usual. The cube field sits behind the copy; its lit cube cycles on a
  * timer, and hovering a service chip or a cube takes it over.
+ *
+ * Rendered as CubeFieldHero behind the pentest-first homepage hero — the field
+ * and its service chips stay fully intact, just no longer carrying the headline.
  */
-export function Hero() {
+export function CubeFieldHero() {
   const { dark, mounted } = useIsDark();
   const router = useRouter();
   const section = useRef<HTMLElement>(null);
@@ -52,8 +51,7 @@ export function Hero() {
       const el = section.current;
       if (!el) return;
       const travel = el.offsetHeight || 1;
-      state.current.progress = Math.min(1, Math.max(0, window.scrollY / travel));
-    };
+      state.current.progress = Math.min(1, Math.max(0, window.scrollY / travel));    };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
@@ -84,7 +82,7 @@ export function Hero() {
   );
 
   return (
-    <section ref={section} className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden">
+    <section ref={section} className="absolute inset-0 h-full overflow-hidden" aria-hidden={false}>
       {/* the field, and a click on a lit cube opens that service */}
       <div
         className="absolute inset-0"
@@ -117,38 +115,11 @@ export function Hero() {
         </div>
       )}
 
-      <div className="pointer-events-none relative mx-auto w-full max-w-6xl px-5 pt-10 pb-24 sm:px-8">
-        <div className="pointer-events-auto max-w-2xl">
-          <Eyebrow>AI Agents, Voice, and Process Automation</Eyebrow>
-          <h1 className="display mt-5 max-w-[19ch] text-[2.15rem] sm:text-6xl md:mt-6 lg:text-[3.5rem]">
-            Intelligent Automation, Engineered for Business.
-          </h1>
-          <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground md:mt-6 md:text-lg">
-            We design, deploy, and run the chatbots, voice agents, and automated workflows your
-            operations depend on—connected to your systems and measured against your numbers.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3 md:mt-9">
-            <Magnetic>
-              <Button asChild size="lg">
-                <Link href="/contact">
-                  Book a call <ArrowRight />
-                </Link>
-              </Button>
-            </Magnetic>
-            <Magnetic strength={0.22}>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/services">
-                  Explore services <ArrowRight />
-                </Link>
-              </Button>
-            </Magnetic>
-          </div>
-        </div>
-      </div>
-
-      {/* service chips: hovering one lights its cube, clicking opens the service */}
-      <div className="pointer-events-auto absolute inset-x-5 bottom-6 sm:inset-x-8">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:[mask-image:none] [mask-image:linear-gradient(90deg,#000_88%,transparent)]">
+      {/* service chips: hovering one lights its cube, clicking opens the service.
+          Sits in-flow at the field's bottom edge (the pentest hero reserves space
+          for it above the sector marquee) so the two rows never collide. */}
+      <div className="pointer-events-auto absolute inset-x-5 bottom-0 pb-3 sm:inset-x-8">
+        <div className="flex items-center gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(90deg,#000_88%,transparent)] sm:[mask-image:none]">
           {SERVICES.map((service, i) => (
             <Link
               key={service.slug}

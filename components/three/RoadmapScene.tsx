@@ -69,6 +69,8 @@ function PixelCamera({ state }: { state: React.RefObject<RoadmapState> }) {
 function Neon({ dark, state, anchors }: Omit<Props, "width">) {
   const core = useRef<THREE.Mesh>(null);
   const halo = useRef<THREE.Mesh>(null);
+  const comet = useRef<THREE.Mesh>(null);
+  const sparks = useRef<THREE.Sprite[]>([]);
   const tip = useRef<THREE.Sprite>(null);
   const tipCore = useRef<THREE.Mesh>(null);
   const glow = useMemo(() => glowTexture(), []);
@@ -82,6 +84,7 @@ function Neon({ dark, state, anchors }: Omit<Props, "width">) {
     () => ({
       core: new THREE.TubeGeometry(curve, SEGMENTS, 3, RADIAL, false),
       halo: new THREE.TubeGeometry(curve, SEGMENTS, 13, RADIAL, false),
+      comet: new THREE.TubeGeometry(curve, SEGMENTS, 5.5, RADIAL, false),
     }),
     [curve],
   );
@@ -103,6 +106,27 @@ function Neon({ dark, state, anchors }: Omit<Props, "width">) {
     const count = Math.max(0, Math.floor(drawn.current)) * RADIAL * 6;
     geometries.core.setDrawRange(0, count);
     geometries.halo.setDrawRange(0, count);
+
+    // Dribbble-style energy: a bright comet segment that keeps flowing along
+    // the already-drawn portion, trailing sparkles behind it
+    const t = clock.getElapsedTime();
+    const flow = 0.06 + ((t * 0.09) % 0.88); // head position along the drawn span
+    const headIndex = Math.floor(flow * drawn.current);
+    const SEG = 46; // comet length in tube segments
+    if (comet.current) {
+      const start = Math.max(0, headIndex - SEG);
+      const len = Math.max(0, headIndex - start);
+      geometries.comet.setDrawRange(start * RADIAL * 6, len * RADIAL * 6);
+      comet.current.visible = drawn.current > SEG + 8;
+    }
+    sparks.current.forEach((sprite, k) => {
+      const back = 6 + k * 9;
+      const u = Math.max(0, (headIndex - back) / SEGMENTS);
+      const p = curve.getPoint(u);
+      sprite.position.set(p.x, p.y, 2 + k);
+      sprite.scale.setScalar(26 - k * 6);
+      sprite.visible = drawn.current > SEG + back + 8;
+    });
 
     const u = Math.min(1, drawn.current / SEGMENTS);
     const head = curve.getPoint(u);
@@ -131,6 +155,35 @@ function Neon({ dark, state, anchors }: Omit<Props, "width">) {
       <mesh ref={core} geometry={geometries.core}>
         <meshBasicMaterial color={dark ? accentSoft(true) : accent(false)} toneMapped={false} />
       </mesh>
+      {/* flowing energy comet along the drawn tube */}
+      <mesh ref={comet} geometry={geometries.comet}>
+        <meshBasicMaterial
+          color={accentHot}
+          transparent
+          opacity={dark ? 0.9 : 0.55}
+          toneMapped={false}
+          depthWrite={false}
+          blending={dark ? THREE.AdditiveBlending : THREE.NormalBlending}
+        />
+      </mesh>
+      {[0, 1, 2].map((k) => (
+        <sprite
+          key={k}
+          ref={(s) => {
+            if (s) sparks.current[k] = s;
+          }}
+        >
+          <spriteMaterial
+            map={glow}
+            color={accent(dark)}
+            transparent
+            opacity={dark ? 0.85 : 0.45}
+            depthWrite={false}
+            blending={dark ? THREE.AdditiveBlending : THREE.NormalBlending}
+            toneMapped={false}
+          />
+        </sprite>
+      ))}
       <sprite ref={tip}>
         <spriteMaterial
           map={glow}

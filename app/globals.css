@@ -63,6 +63,9 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 0.4rem);
   --radius-2xl: calc(var(--radius) + 0.9rem);
+
+  /* site-wide content width: one token, so every page widens together */
+  --container-6xl: 90rem;
 }
 
 @layer base {
@@ -72,6 +75,11 @@
 
   html {
     scroll-behavior: smooth;
+  }
+
+  /* anchor targets clear the fixed 4rem header however the scroll happens */
+  section[id] {
+    scroll-margin-top: 4.5rem;
   }
 
   html,
@@ -85,6 +93,17 @@
     font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  /* The fixed header overlays the page top. Pages without a full-bleed hero
+     keep the 4rem breathing room via main's padding; the homepage hero
+     (marked [data-hero]) bleeds all the way up behind the transparent
+     header so the gradient runs straight through it with no seam. */
+  main {
+    padding-top: 4rem;
+  }
+  main:has([data-hero]) {
+    padding-top: 0;
   }
 
   /* Smooth light/dark crossfade */
@@ -350,10 +369,349 @@
     0 18px 40px -26px color-mix(in oklab, var(--tint) 80%, transparent);
 }
 
+/* --------------------------------------------- glass cards (xtract reference) --- */
+
+/* LIGHT mode (default): bright white glass — soft top highlight, hairline
+   border, gentle shadow. Nothing dark anywhere in light mode. Text inside
+   uses the `glass-*` utilities below, which flip with the theme. */
+.glass-card {
+  position: relative;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background:
+    radial-gradient(560px 260px at 50% -10%, rgba(255, 255, 255, 0.9), transparent 65%),
+    linear-gradient(180deg, #ffffff 0%, #f6f8fc 58%, #eef2f9 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 60px -34px rgba(15, 23, 42, 0.22);
+  color: #0b1220;
+}
+.glass-card:hover {
+  border-color: rgba(15, 23, 42, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 30px 70px -32px rgba(15, 23, 42, 0.3);
+}
+.glass-title { color: #0b1220; }
+.glass-body { color: rgba(15, 23, 42, 0.66); }
+.glass-dim { color: rgba(15, 23, 42, 0.5); }
+.glass-chip {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: rgba(15, 23, 42, 0.04);
+  color: rgba(15, 23, 42, 0.72);
+}
+.glass-link { color: #0b1220; }
+.glass-link:hover { color: rgba(15, 23, 42, 0.6); }
+
+/* DARK mode: monochrome charcoal glass with a soft spotlight glow at the top
+   centre, exactly like the xtract reference cards. */
+.dark .glass-card {
+  border-color: rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(560px 260px at 50% -10%, rgba(255, 255, 255, 0.09), transparent 65%),
+    linear-gradient(180deg, #161616 0%, #0c0c0c 55%, #080808 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 24px 60px -32px rgba(0, 0, 0, 0.9);
+  color: #f5f5f5;
+}
+.dark .glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 30px 70px -30px rgba(0, 0, 0, 0.9);
+}
+.dark .glass-title { color: #ffffff; }
+.dark .glass-body { color: rgba(255, 255, 255, 0.62); }
+.dark .glass-dim { color: rgba(255, 255, 255, 0.45); }
+.dark .glass-chip {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.75);
+}
+.dark .glass-link { color: #ffffff; }
+.dark .glass-link:hover { color: rgba(255, 255, 255, 0.75); }
+
+/* ------------------------------------------------ bold gradient cards (Avvyren reference) --- */
+
+/* Vivid gradient shell — title + subtitle sit directly on the colour, like
+   the reference cards. Pair with `.bold-panel` (the white inner panel) for
+   the mockup/content underneath. Works in both themes, brightest in light. */
+.bold-card {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 30px 70px -34px rgba(15, 23, 42, 0.45);
+}
+.bold-card:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 38px 84px -34px rgba(15, 23, 42, 0.55);
+}
+.bold-blue {
+  background:
+    radial-gradient(720px 360px at 18% -12%, rgba(255, 255, 255, 0.28), transparent 60%),
+    linear-gradient(150deg, #0a6cff 0%, #0461e8 42%, #0353c9 100%);
+}
+.bold-violet {
+  background:
+    radial-gradient(720px 360px at 82% -12%, rgba(255, 255, 255, 0.24), transparent 60%),
+    linear-gradient(150deg, #8b5cf6 0%, #7246e8 46%, #5d32d6 100%);
+}
+.bold-teal {
+  background:
+    radial-gradient(720px 360px at 50% -12%, rgba(255, 255, 255, 0.24), transparent 60%),
+    linear-gradient(150deg, #0ea5a4 0%, #078a8d 48%, #056b70 100%);
+}
+.bold-title { color: #ffffff; }
+.bold-sub { color: rgba(255, 255, 255, 0.82); }
+.bold-link { color: #ffffff; }
+.bold-link:hover { color: rgba(255, 255, 255, 0.78); }
+
+/* White inner panel that sits on the gradient — text is dark in BOTH themes,
+   so the mockup reads exactly like the reference screenshot. */
+.bold-panel {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: linear-gradient(180deg, #ffffff 0%, #f7f9fd 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 24px 50px -26px rgba(2, 6, 23, 0.5);
+  color: #0b1220;
+}
+.bold-panel-title { color: #0b1220; }
+.bold-panel-body { color: rgba(15, 23, 42, 0.64); }
+.bold-panel-dim { color: rgba(15, 23, 42, 0.48); }
+.bold-panel-chip {
+  border-color: rgba(15, 23, 42, 0.1);
+  background: rgba(15, 23, 42, 0.045);
+  color: rgba(15, 23, 42, 0.72);
+}
+.bold-panel-bar-track { background: rgba(15, 23, 42, 0.08); }
+.bold-panel-bar { background: linear-gradient(90deg, #0a6cff, #38bdf8); }
+.bold-panel-success {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+.dark .bold-panel-success {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+/* xtract-style card animations:
+   · `.glass-shine` — a light sweep that crosses the card on hover
+   · `.glass-spot` — a soft glowing orb that drifts/breathes behind content
+   Both are decorative layers; cards add them as absolute children. */
+.glass-shine {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.glass-shine::after {
+  content: "";
+  position: absolute;
+  inset: -60% -30%;
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.14) 50%, transparent 58%);
+  transform: translateX(-110%);
+  transition: transform 0.9s ease;
+}
+.glass-card:hover .glass-shine::after { transform: translateX(110%); }
+:root:not(.dark) .glass-shine::after {
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.55) 50%, transparent 58%);
+}
+.glass-spot {
+  pointer-events: none;
+  position: absolute;
+  border-radius: inherit;
+  animation: glass-spot-drift 9s ease-in-out infinite alternate;
+}
+.dark .glass-spot {
+  background: radial-gradient(420px 220px at 50% 0%, rgba(255, 255, 255, 0.13), transparent 70%);
+}
+:root:not(.dark) .glass-spot {
+  background: radial-gradient(420px 220px at 50% 0%, rgba(255, 255, 255, 0.85), transparent 70%);
+}
+@keyframes glass-spot-drift {
+  from { opacity: 0.55; transform: translate3d(-3%, 0, 0) scale(1); }
+  to { opacity: 1; transform: translate3d(3%, 2%, 0) scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-spot { animation: none; }
+  .glass-shine::after { transition: none; }
+}
+
 .tint-check {
   color: color-mix(in oklab, var(--tint) 76%, var(--foreground));
 }
 
 .tint-rule {
   border-color: color-mix(in oklab, var(--tint) 22%, var(--border));
+}
+
+/* ------------------------------------------------ pentest console --- */
+
+/* lines appear one after another, then hold — a quiet replay of a verified run */
+@keyframes pentest-line-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pentest-line {
+  opacity: 0;
+  animation: pentest-line-in 0.5s ease-out forwards;
+}
+
+@keyframes pentest-caret-blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+}
+.pentest-caret {
+  animation: pentest-caret-blink 1.1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pentest-line { opacity: 1; animation: none; }
+  .pentest-caret { animation: none; }
+}
+
+/* ------------------------------------------ attack-surface graph --- */
+
+.asg-head {
+  fill: var(--muted-foreground);
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+.asg-dash {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 3 6;
+}
+.asg-edge {
+  stroke: var(--muted-foreground);
+  stroke-width: 1;
+}
+.asg-node {
+  stroke: var(--primary);
+  stroke-width: 1.4;
+}
+.asg-node-idle { fill: transparent; }
+.asg-node-lit { fill: var(--primary); }
+.asg-node-path { fill: var(--primary); stroke: var(--accent); }
+.asg-label {
+  fill: var(--muted-foreground);
+  font-size: 12.5px;
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+.asg-label-lit { fill: var(--foreground); font-weight: 600; }
+.asg-step {
+  fill: var(--primary);
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+.asg-foot {
+  fill: var(--muted-foreground);
+  font-size: 11.5px;
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* --------------------------------------------- hero canvas bg --- */
+
+/* silk waves: layered conic/radial indigo gradients drifting slowly */
+@keyframes hero-silk-drift-a {
+  0%, 100% { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) rotate(4deg) scale(1.08); }
+}
+@keyframes hero-silk-drift-b {
+  0%, 100% { transform: translate3d(3%, 2%, 0) rotate(0deg) scale(1.05); }
+  50% { transform: translate3d(-4%, -3%, 0) rotate(-5deg) scale(1); }
+}
+@keyframes hero-silk-drift-c {
+  0%, 100% { transform: translate3d(0, 3%, 0) scale(1); }
+  50% { transform: translate3d(-3%, -4%, 0) scale(1.12); }
+}
+.hero-silk-a {
+  background:
+    radial-gradient(ellipse 60% 45% at 72% 30%, rgba(99, 102, 241, 0.55), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 25% 70%, rgba(37, 99, 235, 0.4), transparent 65%),
+    conic-gradient(from 210deg at 65% 35%, transparent 0deg, rgba(79, 70, 229, 0.35) 70deg, transparent 150deg, rgba(59, 130, 246, 0.25) 240deg, transparent 330deg);
+  animation: hero-silk-drift-a 26s ease-in-out infinite;
+  will-change: transform;
+}
+.hero-silk-b {
+  background:
+    radial-gradient(ellipse 50% 38% at 82% 62%, rgba(129, 140, 248, 0.45), transparent 65%),
+    radial-gradient(ellipse 45% 35% at 12% 25%, rgba(30, 58, 138, 0.5), transparent 70%),
+    conic-gradient(from 40deg at 30% 65%, transparent 0deg, rgba(99, 102, 241, 0.3) 90deg, transparent 190deg, rgba(14, 116, 233, 0.2) 280deg, transparent 360deg);
+  animation: hero-silk-drift-b 32s ease-in-out infinite;
+  will-change: transform;
+}
+.hero-silk-c {
+  background:
+    radial-gradient(ellipse 65% 30% at 50% 85%, rgba(67, 56, 202, 0.4), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 88% 12%, rgba(147, 197, 253, 0.28), transparent 65%);
+  animation: hero-silk-drift-c 38s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* horizon glow band breathes gently */
+@keyframes hero-horizon-breathe {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.hero-horizon { animation: hero-horizon-breathe 9s ease-in-out infinite; will-change: opacity, transform; }
+
+/* iridescent glass shapes: conic sheen + inner highlight + edge light */
+.hero-glass-a, .hero-glass-b, .hero-glass-c, .hero-glass-d {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 40%),
+    conic-gradient(from 200deg at 50% 50%, rgba(99,102,241,0.5), rgba(14,165,233,0.35) 70deg, rgba(217,70,239,0.3) 150deg, rgba(249,115,22,0.28) 230deg, rgba(99,102,241,0.5) 360deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.35),
+    inset 0 -18px 34px rgba(30, 27, 75, 0.55),
+    0 24px 60px -20px rgba(38, 38, 150, 0.65);
+  backdrop-filter: blur(2px);
+  opacity: 0.85;
+}
+@keyframes hero-glass-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+.hero-glass-a { animation: hero-glass-float 11s ease-in-out infinite; }
+.hero-glass-b { animation: hero-glass-float 13s ease-in-out infinite reverse; }
+.hero-glass-c { animation: hero-glass-float 9s ease-in-out infinite; }
+.hero-glass-d { animation: hero-glass-float 15s ease-in-out infinite reverse; }
+
+/* Twinkling star layer (xtract reference) */
+@keyframes hero-stars-twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.5; }
+}
+.hero-stars { animation: hero-stars-twinkle 6s ease-in-out infinite; }
+
+/* Light-mode blue gradient: a very slow, subtle drift (breathing shift of
+   the wash + glow) — alive but never spinning away or distracting. */
+@keyframes hero-blue-drift {
+  0%, 100% { background-position: 50% 0%; filter: brightness(1); }
+  50% { background-position: 50% 12%; filter: brightness(1.05); }
+}
+.hero-blue-gradient {
+  background-size: 100% 130%;
+  animation: hero-blue-drift 16s ease-in-out infinite;
+}
+@keyframes hero-blue-glow-breathe {
+  0%, 100% { opacity: 0.85; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 1; transform: translate3d(0, -2.5%, 0) scale(1.04); }
+}
+.hero-blue-glow { animation: hero-blue-glow-breathe 12s ease-in-out infinite; will-change: opacity, transform; }
+
+/* film grain (svg noise, tiled) */
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-silk-a, .hero-silk-b, .hero-silk-c, .hero-horizon, .hero-stars, .hero-blue-gradient, .hero-blue-glow,
+  .hero-glass-a, .hero-glass-b, .hero-glass-c, .hero-glass-d { animation: none; }
 }

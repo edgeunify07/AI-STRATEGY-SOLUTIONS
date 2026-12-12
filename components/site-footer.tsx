@@ -17,8 +17,15 @@ export function SiteFooter() {
               <BrandLogo className="h-8 w-auto" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Agents, automation and voice systems — designed, built and supported end to end.
+              Free AI penetration testing, plus agents, automation and voice systems — designed,
+              built and supported end to end.
             </p>
+            <Link
+              href="/#start-pentest"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            >
+              Start a free pentest →
+            </Link>
           </div>
 
           <div>
@@ -47,6 +54,7 @@ export function SiteFooter() {
               {[
                 { href: "/about", label: "About" },
                 { href: "/work", label: "Work" },
+                { href: "/articles", label: "Articles" },
                 { href: "/contact", label: "Contact" },
                 { href: "/privacy", label: "Privacy" },
                 { href: "/terms", label: "Terms" },

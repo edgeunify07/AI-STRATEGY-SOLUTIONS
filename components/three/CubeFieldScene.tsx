@@ -35,11 +35,12 @@ const PITCH = 1.86; // footprint + gap
 const N = 5; // grid runs -N..N
 const CORE_HEIGHT = 2.35; // where the core floats above the floor
 
-/** cells around the core that belong to the six services, in tour order */
+/** cells around the core that belong to the services, in tour order — one per service */
 const SERVICE_CELLS: [number, number][] = [
-  [-1, -1],
+  [-1, -1], // Security Testing (featured — first in the tour)
   [0, -1],
   [1, -1],
+  [1, 0],
   [1, 1],
   [0, 1],
   [-1, 1],
