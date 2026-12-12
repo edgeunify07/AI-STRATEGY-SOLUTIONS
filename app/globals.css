@@ -75,6 +75,11 @@
 
   html {
     scroll-behavior: smooth;
+    /* Site-wide scale: the whole UI is designed at ~80% so it reads
+       balanced at the browser's default 100% zoom (the look the owner
+       approved at 80% browser zoom). Every rem-based size, spacing and
+       radius in Tailwind follows this root size. */
+    font-size: 80%;
   }
 
   /* anchor targets clear the fixed 4rem header however the scroll happens */
